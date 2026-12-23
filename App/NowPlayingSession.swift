@@ -33,6 +33,8 @@ final class NowPlayingSession {
     @ObservationIgnored private let lyricsHTTP: HTTPClient
     @ObservationIgnored private let liveActivity: LiveActivityManager
     @ObservationIgnored private let background: BackgroundManager
+    @ObservationIgnored private let audio = BackgroundAudio()
+    @ObservationIgnored private var lastPlaying: TimeInterval?
     @ObservationIgnored private let authentication = SpotifyAuthentication()
     @ObservationIgnored private let network = NWPathMonitor()
 
@@ -45,7 +47,7 @@ final class NowPlayingSession {
     @ObservationIgnored private var ticking: Task<Void, Never>?
     @ObservationIgnored private var loading: Task<Void, Never>?
     @ObservationIgnored private var isForeground = false
-    @ObservationIgnored private var showsLinesInActivity = false
+    @ObservationIgnored private var isFollowingInBackground = false
 
     init(settings: SettingsManager, carPlay: CarPlayManager, tokens: SpotifyTokenManager,
          spotify: SpotifyManager, lyrics: LyricsManager, lyricsHTTP: HTTPClient,
@@ -70,7 +72,7 @@ final class NowPlayingSession {
 
     func enterForeground() async {
         isForeground = true
-        showsLinesInActivity = false
+        isFollowingInBackground = false
         background.endWindow()
         carPlay.start()
         await prepare()
@@ -116,14 +118,16 @@ final class NowPlayingSession {
     }
 
     private func followInBackground() {
-        showsLinesInActivity = true
+        isFollowingInBackground = true
         restartPolling()
         updateActivity()
         background.beginWindow { [weak self] in
             guard let self, !self.isForeground else { return }
             // Once suspended, a lyric line would freeze on screen. Leave only what stays true.
             self.stop()
-            self.showsLinesInActivity = false
+            self.isFollowingInBackground = false
+            self.isSuspending = true
+            defer { self.isSuspending = false }
             await self.showActivityNow()
         }
     }
@@ -184,6 +188,8 @@ final class NowPlayingSession {
     private func signedOut() {
         stop()
         isConnected = false
+        lastPlaying = nil
+        updateBackgroundAudio()
         monitor = PlaybackMonitor()
         failures = 0
         retryAfter = nil
@@ -266,12 +272,22 @@ final class NowPlayingSession {
             AppLog.app.info("Playback: \(Self.describe(event), privacy: .public)")
         }
         carPlay.update()
+        updateBackgroundAudio()
 
         if monitor.clock != previousClock || !events.isEmpty { publishPlayback() }
         if events.contains(where: { if case .contentChanged = $0 { true } else { $0 == .stopped } }) {
             loadLyrics()
         }
         updateActivity()
+    }
+
+    /// Runs from the first playing song until ten minutes after the music stops, so a stop for fuel
+    /// does not end the session but a parked car does.
+    func updateBackgroundAudio() {
+        let now = MonotonicTime.now()
+        if monitor.isPlaying { lastPlaying = now }
+        let isRecent = lastPlaying.map { now - $0 < 600 } ?? false
+        audio.setWanted(isConnected && settings.followsWhenLocked && isRecent)
     }
 
     private func publishPlayback() {
@@ -384,6 +400,12 @@ final class NowPlayingSession {
 
     // MARK: Live Activity
 
+    /// With the app open and no car, nobody can see the activity, so line updates would be waste.
+    private var showsLinesInActivity: Bool {
+        !isSuspending && (isFollowingInBackground || carPlay.isConnected)
+    }
+    @ObservationIgnored private var isSuspending = false
+
     func liveActivitySettingChanged() {
         liveActivity.allowRestart()
         updateActivity()
@@ -412,7 +434,8 @@ final class NowPlayingSession {
         var state = NowPlayingAttributes.ContentState(
             title: track.title, artist: track.artistLine,
             startedAt: start, endsAt: start.addingTimeInterval(track.duration),
-            pausedProgress: clock.isRunning ? nil : position / track.duration)
+            pausedProgress: clock.isRunning ? nil : position / track.duration,
+            showsLyricsInCar: settings.showsLyricsInCar)
         if showsLinesInActivity, let line = cursor.line {
             let text = synchronizer.lines[line].text
             state.currentLine = text.isEmpty ? "♪" : text

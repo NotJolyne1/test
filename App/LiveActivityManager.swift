@@ -70,6 +70,7 @@ final class LiveActivityManager {
 extension NowPlayingAttributes.ContentState {
     func looksLike(_ other: Self) -> Bool {
         title == other.title && artist == other.artist
+            && showsLyricsInCar == other.showsLyricsInCar
             && currentLine == other.currentLine && nextLine == other.nextLine
             && (pausedProgress == nil) == (other.pausedProgress == nil)
             && abs((pausedProgress ?? 0) - (other.pausedProgress ?? 0)) < 0.005

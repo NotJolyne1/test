@@ -30,7 +30,13 @@ jobs:
       - name: Build for a device without signing
         run: |
           xcodebuild build -project LyricLane.xcodeproj -scheme LyricLane -configuration Release \
-            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -quiet
+            -destination 'generic/platform=iOS' -derivedDataPath Build CODE_SIGNING_ALLOWED=NO -quiet
+          mkdir Payload && cp -R Build/Build/Products/Release-iphoneos/LyricLane.app Payload/
+          zip -qry LyricLane-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LyricLane-unsigned
+          path: LyricLane-unsigned.ipa
       - name: Export screenshots
         if: always()
         run: xcrun xcresulttool export attachments --path Tests.xcresult --output-path screenshots || true

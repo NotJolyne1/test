@@ -11,7 +11,7 @@ struct NowPlayingView: View {
                 Banner(text: problem, symbol: "exclamationmark.triangle.fill", tint: .orange)
             }
             if carPlay.isConnected {
-                Banner(text: "CarPlay connected. Lyrics here are for passengers.", symbol: "car.fill", tint: .blue)
+                Banner(text: "CarPlay connected. Lyrics are for passengers.", symbol: "car.fill", tint: .blue)
             }
             LyricsArea().frame(maxHeight: .infinity)
             if session.content != nil { PlayerBar() }

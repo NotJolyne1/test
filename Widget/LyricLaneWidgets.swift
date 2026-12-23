@@ -40,31 +40,13 @@ private struct ActivityLayout: View {
 
     var body: some View {
         if family == .small {
-            // Glanceable and lyric-free by design. See NowPlayingAttributes.
-            VStack(alignment: .leading, spacing: 6) {
-                TrackHeading(state: state)
-                TrackProgress(state: state, isStale: isStale)
-            }
-            .padding()
+            CarCard(state: state, isStale: isStale)
         } else {
             VStack(alignment: .leading, spacing: 10) {
                 TrackHeading(state: state)
                 PhoneDetails(state: state, isStale: isStale)
             }
             .padding()
-        }
-    }
-}
-
-private struct TrackHeading: View {
-    let state: NowPlayingAttributes.ContentState
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(state.title).font(.headline).lineLimit(1)
-            if !state.artist.isEmpty {
-                Text(state.artist).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
-            }
         }
     }
 }
@@ -88,22 +70,6 @@ private struct PhoneDetails: View {
                 }
                 .accessibilityLabel("Sync with Spotify")
             }
-        }
-    }
-}
-
-private struct TrackProgress: View {
-    let state: NowPlayingAttributes.ContentState
-    let isStale: Bool
-
-    var body: some View {
-        if isStale {
-            Text("Song may have changed").font(.caption).foregroundStyle(.secondary)
-        } else if let progress = state.pausedProgress {
-            ProgressView(value: progress)
-        } else {
-            ProgressView(timerInterval: state.startedAt...state.endsAt, countsDown: false,
-                         label: { EmptyView() }, currentValueLabel: { EmptyView() })
         }
     }
 }

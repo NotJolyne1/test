@@ -1,4 +1,5 @@
 import ActivityKit
+import AVFAudio
 import LyricsCore
 import SwiftUI
 import XCTest
@@ -58,6 +59,25 @@ final class SessionTests: XCTestCase {
         XCTAssertEqual(session.content?.track?.title, "Second Song")
         http.play("Second Song", id: "2", at: 80)
         try await wait("recovery") { self.session.playbackProblem == nil && self.session.isPlaying }
+    }
+
+    func testBackgroundAudioMixesAndStops() throws {
+        let audio = BackgroundAudio()
+        audio.setWanted(true)
+        XCTAssertTrue(audio.isRunning)
+        XCTAssertTrue(AVAudioSession.sharedInstance().categoryOptions.contains(.mixWithOthers))
+        audio.setWanted(false)
+        XCTAssertFalse(audio.isRunning)
+    }
+
+    /// Lays out the CarPlay-sized card itself, since a test cannot see the car's Dashboard.
+    func testRendersCarCard() throws {
+        var state = NowPlayingAttributes.ContentState(
+            title: "First Song", artist: "Artist", startedAt: .now, endsAt: .now + 120,
+            currentLine: "A fairly long lyric line that needs to wrap in the car", showsLyricsInCar: true)
+        try render(CarCard(state: state, isStale: false).frame(width: 260, height: 120), "car-lyrics")
+        state.showsLyricsInCar = false
+        try render(CarCard(state: state, isStale: false).frame(width: 260, height: 120), "car-plain")
     }
 
     func testKeychainRoundTrip() throws {

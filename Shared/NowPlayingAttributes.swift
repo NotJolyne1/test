@@ -10,9 +10,10 @@ struct NowPlayingAttributes: ActivityAttributes {
         var endsAt: Date
         /// Set while paused, 0...1.
         var pausedProgress: Double?
-        /// iPhone presentations only. Never read these in the `.small` family, which CarPlay shows:
-        /// Apple's CarPlay guide forbids song lyrics on the CarPlay screen.
         var currentLine: String?
         var nextLine: String?
+        /// Lets the `.small` layout, which CarPlay uses, show the current line. Apple's CarPlay guide
+        /// forbids lyrics there, so turn this off before distributing the app.
+        var showsLyricsInCar = false
     }
 }

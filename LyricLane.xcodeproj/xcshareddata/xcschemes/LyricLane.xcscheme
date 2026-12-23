@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "E3610BC6DDBC4E4C5AF3F706"
+               BlueprintIdentifier = "F944353E132F82BD66475740"
                BuildableName = "LyricLane.app"
                BlueprintName = "LyricLane"
                ReferencedContainer = "container:LyricLane.xcodeproj">
@@ -28,7 +28,7 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "9A82979057E4A8232DFAD6D7"
+               BlueprintIdentifier = "EEDED2D45E195FCDB0615FE2"
                BuildableName = "LyricLaneTests.xctest"
                BlueprintName = "LyricLaneTests"
                ReferencedContainer = "container:LyricLane.xcodeproj">
@@ -46,7 +46,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "9A82979057E4A8232DFAD6D7"
+               BlueprintIdentifier = "EEDED2D45E195FCDB0615FE2"
                BuildableName = "LyricLaneTests.xctest"
                BlueprintName = "LyricLaneTests"
                ReferencedContainer = "container:LyricLane.xcodeproj">

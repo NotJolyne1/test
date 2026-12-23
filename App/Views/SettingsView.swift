@@ -24,11 +24,14 @@ struct SettingsView: View {
                 Section {
                     LabeledContent("Status", value: carPlay.isConnected ? "Connected" : "Not connected")
                     Toggle("Live Activity", isOn: $settings.showsLiveActivity)
+                    Toggle("Lyrics on CarPlay", isOn: $settings.showsLyricsInCar)
+                        .disabled(!settings.showsLiveActivity)
+                    Toggle("Keep Following When Locked", isOn: $settings.followsWhenLocked)
                     Toggle("Keep Screen On While Playing", isOn: $settings.keepsScreenOn)
                 } header: {
                     Text("CarPlay")
                 } footer: {
-                    Text("On iOS 26 or later the Live Activity shows the song, artist and progress on the CarPlay Dashboard. Apple does not allow lyrics there. Keep LyricLane open on the phone so it can follow every song. iOS suspends it soon after you leave.")
+                    Text("On iOS 26 or later the Live Activity appears on the CarPlay Dashboard. Lyrics there are meant for passengers. Keep your eyes on the road. Following while locked uses more battery and stops ten minutes after the music does.")
                 }
 
                 Section {
@@ -87,6 +90,8 @@ struct SettingsView: View {
             }
             .onChange(of: settings.lyricOffset) { session.restartTicking() }
             .onChange(of: settings.showsLiveActivity) { session.liveActivitySettingChanged() }
+            .onChange(of: settings.showsLyricsInCar) { session.liveActivitySettingChanged() }
+            .onChange(of: settings.followsWhenLocked) { session.updateBackgroundAudio() }
             .onChange(of: settings.usesLRCLIB) { applyProviders() }
             .onChange(of: settings.prefersWordTiming) { applyProviders() }
         }

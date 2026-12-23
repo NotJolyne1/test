@@ -1,8 +1,8 @@
 import BackgroundTasks
 import UIKit
 
-/// Uses the background time iOS grants and nothing more: a short window after leaving the
-/// foreground, plus occasional app refreshes whose timing iOS decides.
+/// Follows playback after the app leaves the foreground. While `BackgroundAudio` runs, iOS reports
+/// unlimited time and the window stays open. Otherwise it lasts about 30 seconds.
 @MainActor
 final class BackgroundManager {
     static let refreshIdentifier = "com.lyriclane.app.refresh"

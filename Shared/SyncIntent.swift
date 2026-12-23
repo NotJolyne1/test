@@ -7,8 +7,9 @@ enum IntentBridge {
 }
 
 /// `LiveActivityIntent` lets the system start the Live Activity without opening the app, so a
-/// "When CarPlay connects" automation in Shortcuts can run it hands-free.
-struct SyncNowPlayingIntent: LiveActivityIntent {
+/// "When CarPlay connects" automation in Shortcuts can run it hands-free. `AudioPlaybackIntent`
+/// asks for permission to start the background audio that keeps the app following.
+struct SyncNowPlayingIntent: LiveActivityIntent, AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Sync Now Playing"
     static let description = IntentDescription(
         "Checks what Spotify is playing and shows it as a Live Activity, including on the CarPlay Dashboard.")

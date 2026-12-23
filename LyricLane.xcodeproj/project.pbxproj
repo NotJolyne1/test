@@ -7,59 +7,62 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		034CE883A06210717A0E1C7E /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62AE3DF3A5000255F75C9767 /* SessionTests.swift */; };
-		052B1F02FF92CC0C0C87021D /* SyncIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8627233185E949BBE435D1C /* SyncIntent.swift */; };
-		184D5A501C39E24AFC75B59D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 20C01AD4B827961495A8ABB7 /* Foundation.framework */; };
-		1C83E416644D123D96422320 /* CarPlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEB4D538587E1D7F3134FA9A /* CarPlayManager.swift */; };
-		2089E40CDE8188BEC0F04FBB /* SettingsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B849215BFDF5730AD23155B /* SettingsManager.swift */; };
-		2D05C9B071902EA38A8DB8A5 /* AppLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB230426266B2AB2CA7A8D38 /* AppLog.swift */; };
-		32F6C74E9A3A93468719738F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FEAB04C8CD9623845E07C1A /* SettingsView.swift */; };
-		3B5FBC9CB5793CCFC2EBFF9A /* LyricsCore in Frameworks */ = {isa = PBXBuildFile; productRef = AABFD6CB163DEDE41D5B785A /* LyricsCore */; };
-		46757CE5FA18418601E6DDBE /* NowPlayingAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820CFFF2BEBF07D3322C656D /* NowPlayingAttributes.swift */; };
-		4D48F33CD6D2BD54665F52F9 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01EA600F76F8A5105122B2D3 /* KeychainStore.swift */; };
-		5B0F10185526DDC9E6E64FB8 /* NowPlayingAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820CFFF2BEBF07D3322C656D /* NowPlayingAttributes.swift */; };
-		6712EAA20C549A8D33B294DB /* SpotifyAuthentication.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD1E22D501993A9BAD5ACBAC /* SpotifyAuthentication.swift */; };
-		84356544E86DC0A8550A6200 /* LyricsCore in Frameworks */ = {isa = PBXBuildFile; productRef = 239103CEC222517E4AF10F3C /* LyricsCore */; };
-		854DA9D2B38A58A449A42ED8 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DD28B97EA487F5B7F82717D /* LiveActivityManager.swift */; };
-		861B4422704DC3B2050623A8 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715C1DDCD1963FEEBB0ABAB1 /* RootView.swift */; };
-		A058411D426219E72681EF15 /* NowPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 849FC283D12EA0A777E89B19 /* NowPlayingView.swift */; };
-		A9BC280E3FC02F888851F260 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 20C01AD4B827961495A8ABB7 /* Foundation.framework */; };
-		ABEA021A451E791908C35FE6 /* NowPlayingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016EB08B228D13DB309FA7F7 /* NowPlayingSession.swift */; };
-		BBA2963A06116493FB086907 /* BackgroundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D69E2D6763C03850E3B5019 /* BackgroundManager.swift */; };
-		BF1CC3FFE36899DD0B4206F4 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DBD72AAD006B217FAB701707 /* PrivacyInfo.xcprivacy */; };
-		BF71DFAF2D074CCCA52B6BF0 /* LyricLaneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 799A5C8ADA62E47E97061454 /* LyricLaneApp.swift */; };
-		CC6F0571B5D8A95E11EC2591 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4AFE838FD0D1BAC330713628 /* Assets.xcassets */; };
-		D7E954D49E785255CD1A93F9 /* LyricLaneWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 946711C7B0B2F4048D80ADDB /* LyricLaneWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		DB811D92CB44AEB93D8F374E /* SyncIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8627233185E949BBE435D1C /* SyncIntent.swift */; };
-		F1D77AC0EC4390D09744EC36 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 20C01AD4B827961495A8ABB7 /* Foundation.framework */; };
-		F46916F5D78603C993C10A69 /* LyricLaneWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 480A2D008703E9EAAD4C84D2 /* LyricLaneWidgets.swift */; };
+		036DFA101897A2F92A7F9117 /* LyricLaneWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 58F0C81F890ABE50E0F50AE1 /* LyricLaneWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		19D8F726FA8529BFDE8226C7 /* NowPlayingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0B7BD94108F69C39C6BEF0D /* NowPlayingSession.swift */; };
+		1BD76B644F9BF2A5499D4E21 /* SettingsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B656D71635B55CE1FA09C5 /* SettingsManager.swift */; };
+		2BF6970FCAE870A2E67E7E0A /* NowPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4318DF2D67E35108B2447CBE /* NowPlayingView.swift */; };
+		4FD2521B80C3B9A5735FF192 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D208118E53B95A71940E7239 /* Foundation.framework */; };
+		5F55A2526AEB98C7269F1C04 /* LyricsCore in Frameworks */ = {isa = PBXBuildFile; productRef = DDD8E980525677F40049E3AF /* LyricsCore */; };
+		68AF239BB7DC3C72918A1874 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B22E7664127D856BFAA25182 /* SettingsView.swift */; };
+		766CAB4F3C74A273D19C2CD0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3EE059B6E27492331753899A /* PrivacyInfo.xcprivacy */; };
+		86A91FD57BA698A6D4EBB927 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E93B90D5760AA31BA94E943 /* RootView.swift */; };
+		927BAF5DA73D0C299AD8EBD2 /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D342BA751853793149BEB657 /* SessionTests.swift */; };
+		9282317922E9DCC464418DC1 /* ActivityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF8057B27AC4AC15C2B44B06 /* ActivityViews.swift */; };
+		9D654B2E6E82FB25386FD570 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BEFB0AAA0E8CAB209B86DF0 /* LiveActivityManager.swift */; };
+		A641FB1CB5AB38A1D1031CC0 /* LyricLaneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 874DDF549152A03294E499BE /* LyricLaneApp.swift */; };
+		AE9C153A332E996262D8C9FA /* AppLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0871ECA0A9AA4B755045F096 /* AppLog.swift */; };
+		BB70398622FEFCF8441BFF87 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D208118E53B95A71940E7239 /* Foundation.framework */; };
+		BC5F66D698173472B770D9C4 /* SpotifyAuthentication.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C4B0F410A518253A040169 /* SpotifyAuthentication.swift */; };
+		CBEF4ADD67FFDC614DF05A46 /* LyricsCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5358BC0E8E211B9C1A8538CB /* LyricsCore */; };
+		CEF300AB4D27A1EE3014914A /* NowPlayingAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B429CAF7C23C331FCC6925E0 /* NowPlayingAttributes.swift */; };
+		CF06DC6B2F93031364F29673 /* ActivityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF8057B27AC4AC15C2B44B06 /* ActivityViews.swift */; };
+		D8B2640D539EC09EA82E6B4C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D208118E53B95A71940E7239 /* Foundation.framework */; };
+		DC0BC48A30B4AAA46BFAA8D7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 37A476CB032132E034F9025D /* Assets.xcassets */; };
+		DFD3CC693F1173E3C88E219F /* SyncIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D8AA05BE024DD48E4C5E9F /* SyncIntent.swift */; };
+		DFECC9DF2769731227640BBC /* SyncIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D8AA05BE024DD48E4C5E9F /* SyncIntent.swift */; };
+		E40E88615664D0660D70E5EA /* LyricLaneWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C1DB11A6FA028B4292D8B8 /* LyricLaneWidgets.swift */; };
+		E92B270F69EC56BA4F5FAFDF /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA646114E8FBDE4D47CD8A7 /* KeychainStore.swift */; };
+		F0E3781149F1F4D9FD0A2273 /* NowPlayingAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B429CAF7C23C331FCC6925E0 /* NowPlayingAttributes.swift */; };
+		F2C54C4C70E0015E13501BD4 /* CarPlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7AE5FCBC8E0E91196060118 /* CarPlayManager.swift */; };
+		F818FDFC2D159AD2E78F90B7 /* BackgroundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CB29CBE93D42DDE60F8B11B /* BackgroundManager.swift */; };
+		FC42CD3887823BCEC50FACDE /* BackgroundAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C470F44FFCAB6A44A53031 /* BackgroundAudio.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		00E2E5D781C932334BF6EAC2 /* PBXContainerItemProxy */ = {
+		17D58B0F0DE5B8E4EA388374 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 2E1D8556376C5F44F3EFF880 /* Project object */;
+			containerPortal = EFBA643457433066A9CF15D3 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = E3610BC6DDBC4E4C5AF3F706;
+			remoteGlobalIDString = F944353E132F82BD66475740;
 			remoteInfo = LyricLane;
 		};
-		B2E5D36730CB3FA1B37D61D9 /* PBXContainerItemProxy */ = {
+		B4755FC02E44B7B7712ABD91 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 2E1D8556376C5F44F3EFF880 /* Project object */;
+			containerPortal = EFBA643457433066A9CF15D3 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = A03130383EE42A073839A465;
+			remoteGlobalIDString = 11D4D83214FB15DD9B42757C;
 			remoteInfo = LyricLaneWidgets;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		8EA816D0AC2BE4CD5B2FF964 /* Embed Foundation Extensions */ = {
+		6AA316FB0EFBA4CB332862C0 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				D7E954D49E785255CD1A93F9 /* LyricLaneWidgets.appex in Embed Foundation Extensions */,
+				036DFA101897A2F92A7F9117 /* LyricLaneWidgets.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -67,156 +70,160 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		016EB08B228D13DB309FA7F7 /* NowPlayingSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NowPlayingSession.swift; sourceTree = "<group>"; };
-		01EA600F76F8A5105122B2D3 /* KeychainStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
-		15562CEECB7FB2E708CA91C9 /* LyricLane.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LyricLane.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		1B849215BFDF5730AD23155B /* SettingsManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsManager.swift; sourceTree = "<group>"; };
-		20C01AD4B827961495A8ABB7 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		480A2D008703E9EAAD4C84D2 /* LyricLaneWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LyricLaneWidgets.swift; sourceTree = "<group>"; };
-		4AFE838FD0D1BAC330713628 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		4D69E2D6763C03850E3B5019 /* BackgroundManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BackgroundManager.swift; sourceTree = "<group>"; };
-		62AE3DF3A5000255F75C9767 /* SessionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SessionTests.swift; sourceTree = "<group>"; };
-		715C1DDCD1963FEEBB0ABAB1 /* RootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
-		799A5C8ADA62E47E97061454 /* LyricLaneApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LyricLaneApp.swift; sourceTree = "<group>"; };
-		7DD28B97EA487F5B7F82717D /* LiveActivityManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
-		7FEAB04C8CD9623845E07C1A /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		820CFFF2BEBF07D3322C656D /* NowPlayingAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NowPlayingAttributes.swift; sourceTree = "<group>"; };
-		849FC283D12EA0A777E89B19 /* NowPlayingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NowPlayingView.swift; sourceTree = "<group>"; };
-		86DA8F390F87E672E8ECFCEC /* LyricLaneTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LyricLaneTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		946711C7B0B2F4048D80ADDB /* LyricLaneWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LyricLaneWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		ADCE136DDF68B5935733A017 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		AEB4D538587E1D7F3134FA9A /* CarPlayManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CarPlayManager.swift; sourceTree = "<group>"; };
-		BD1E22D501993A9BAD5ACBAC /* SpotifyAuthentication.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpotifyAuthentication.swift; sourceTree = "<group>"; };
-		C8627233185E949BBE435D1C /* SyncIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncIntent.swift; sourceTree = "<group>"; };
-		CB230426266B2AB2CA7A8D38 /* AppLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppLog.swift; sourceTree = "<group>"; };
-		DBD72AAD006B217FAB701707 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		DF4D5945A773205F539E8EA8 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		00C1DB11A6FA028B4292D8B8 /* LyricLaneWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LyricLaneWidgets.swift; sourceTree = "<group>"; };
+		04B656D71635B55CE1FA09C5 /* SettingsManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsManager.swift; sourceTree = "<group>"; };
+		0871ECA0A9AA4B755045F096 /* AppLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppLog.swift; sourceTree = "<group>"; };
+		32C470F44FFCAB6A44A53031 /* BackgroundAudio.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BackgroundAudio.swift; sourceTree = "<group>"; };
+		37A476CB032132E034F9025D /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		38D8AA05BE024DD48E4C5E9F /* SyncIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncIntent.swift; sourceTree = "<group>"; };
+		3CB29CBE93D42DDE60F8B11B /* BackgroundManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BackgroundManager.swift; sourceTree = "<group>"; };
+		3DA646114E8FBDE4D47CD8A7 /* KeychainStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		3EE059B6E27492331753899A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		4318DF2D67E35108B2447CBE /* NowPlayingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NowPlayingView.swift; sourceTree = "<group>"; };
+		58F0C81F890ABE50E0F50AE1 /* LyricLaneWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LyricLaneWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5BEFB0AAA0E8CAB209B86DF0 /* LiveActivityManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
+		5CD8A061D8EEBD792768DF1B /* LyricLane.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LyricLane.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E93B90D5760AA31BA94E943 /* RootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		874DDF549152A03294E499BE /* LyricLaneApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LyricLaneApp.swift; sourceTree = "<group>"; };
+		9F88FC7CD24032F1CFD34B14 /* LyricLaneTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LyricLaneTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1C4B0F410A518253A040169 /* SpotifyAuthentication.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpotifyAuthentication.swift; sourceTree = "<group>"; };
+		A7AE5FCBC8E0E91196060118 /* CarPlayManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CarPlayManager.swift; sourceTree = "<group>"; };
+		B22E7664127D856BFAA25182 /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B429CAF7C23C331FCC6925E0 /* NowPlayingAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NowPlayingAttributes.swift; sourceTree = "<group>"; };
+		D0B7BD94108F69C39C6BEF0D /* NowPlayingSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NowPlayingSession.swift; sourceTree = "<group>"; };
+		D208118E53B95A71940E7239 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		D342BA751853793149BEB657 /* SessionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SessionTests.swift; sourceTree = "<group>"; };
+		DEFB062E9F867E38C254CBED /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E69CC56C544CBC78924F6A7F /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FF8057B27AC4AC15C2B44B06 /* ActivityViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ActivityViews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		6AE90D9436FD27B61362C567 /* Frameworks */ = {
+		1E9CCEB3B171E3BED6EF291C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F1D77AC0EC4390D09744EC36 /* Foundation.framework in Frameworks */,
-				3B5FBC9CB5793CCFC2EBFF9A /* LyricsCore in Frameworks */,
+				4FD2521B80C3B9A5735FF192 /* Foundation.framework in Frameworks */,
+				5F55A2526AEB98C7269F1C04 /* LyricsCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		CE544C6D06CC31B572138BF0 /* Frameworks */ = {
+		4BCF9A3B710FD52D3F8CC74F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				184D5A501C39E24AFC75B59D /* Foundation.framework in Frameworks */,
-				84356544E86DC0A8550A6200 /* LyricsCore in Frameworks */,
+				D8B2640D539EC09EA82E6B4C /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		FE43AAF0AC5E5A2DCF9D1AB8 /* Frameworks */ = {
+		54A6510EBC6A2C08675AEAF7 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A9BC280E3FC02F888851F260 /* Foundation.framework in Frameworks */,
+				BB70398622FEFCF8441BFF87 /* Foundation.framework in Frameworks */,
+				CBEF4ADD67FFDC614DF05A46 /* LyricsCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		2155F1E42CA3B5398507CE20 = {
+		3F345F2CB10F8B78CC49F63F /* iOS */ = {
 			isa = PBXGroup;
 			children = (
-				94FC3373EEB1A362DEA6DFFB /* Products */,
-				E7142BC448804273DFDB18D3 /* Frameworks */,
-				938CB1F5A9BC7280890D67CC /* App */,
-				FFF6AA7E0485A8DE523A1683 /* Shared */,
-				5D74363A79E9B0CC45B63601 /* Widget */,
-				66563A2CCD272177F053B5E5 /* AppTests */,
+				D208118E53B95A71940E7239 /* Foundation.framework */,
 			);
+			name = iOS;
 			sourceTree = "<group>";
 		};
-		5D74363A79E9B0CC45B63601 /* Widget */ = {
+		454A2269C4A04F59B2CFA36F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				480A2D008703E9EAAD4C84D2 /* LyricLaneWidgets.swift */,
-				ADCE136DDF68B5935733A017 /* Info.plist */,
+				5CD8A061D8EEBD792768DF1B /* LyricLane.app */,
+				58F0C81F890ABE50E0F50AE1 /* LyricLaneWidgets.appex */,
+				9F88FC7CD24032F1CFD34B14 /* LyricLaneTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6578F1B4893C23CAEBEA3F6F /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				00C1DB11A6FA028B4292D8B8 /* LyricLaneWidgets.swift */,
+				E69CC56C544CBC78924F6A7F /* Info.plist */,
 			);
 			name = Widget;
 			path = Widget;
 			sourceTree = "<group>";
 		};
-		649F261C931CFD73C18983EB /* Views */ = {
+		9B031ED2845332D1FD8BD37D /* App */ = {
 			isa = PBXGroup;
 			children = (
-				849FC283D12EA0A777E89B19 /* NowPlayingView.swift */,
-				715C1DDCD1963FEEBB0ABAB1 /* RootView.swift */,
-				7FEAB04C8CD9623845E07C1A /* SettingsView.swift */,
-			);
-			name = Views;
-			path = Views;
-			sourceTree = "<group>";
-		};
-		66563A2CCD272177F053B5E5 /* AppTests */ = {
-			isa = PBXGroup;
-			children = (
-				62AE3DF3A5000255F75C9767 /* SessionTests.swift */,
-			);
-			name = AppTests;
-			path = AppTests;
-			sourceTree = "<group>";
-		};
-		938CB1F5A9BC7280890D67CC /* App */ = {
-			isa = PBXGroup;
-			children = (
-				CB230426266B2AB2CA7A8D38 /* AppLog.swift */,
-				4D69E2D6763C03850E3B5019 /* BackgroundManager.swift */,
-				AEB4D538587E1D7F3134FA9A /* CarPlayManager.swift */,
-				01EA600F76F8A5105122B2D3 /* KeychainStore.swift */,
-				7DD28B97EA487F5B7F82717D /* LiveActivityManager.swift */,
-				799A5C8ADA62E47E97061454 /* LyricLaneApp.swift */,
-				016EB08B228D13DB309FA7F7 /* NowPlayingSession.swift */,
-				1B849215BFDF5730AD23155B /* SettingsManager.swift */,
-				BD1E22D501993A9BAD5ACBAC /* SpotifyAuthentication.swift */,
-				649F261C931CFD73C18983EB /* Views */,
-				4AFE838FD0D1BAC330713628 /* Assets.xcassets */,
-				DBD72AAD006B217FAB701707 /* PrivacyInfo.xcprivacy */,
-				DF4D5945A773205F539E8EA8 /* Info.plist */,
+				0871ECA0A9AA4B755045F096 /* AppLog.swift */,
+				32C470F44FFCAB6A44A53031 /* BackgroundAudio.swift */,
+				3CB29CBE93D42DDE60F8B11B /* BackgroundManager.swift */,
+				A7AE5FCBC8E0E91196060118 /* CarPlayManager.swift */,
+				3DA646114E8FBDE4D47CD8A7 /* KeychainStore.swift */,
+				5BEFB0AAA0E8CAB209B86DF0 /* LiveActivityManager.swift */,
+				874DDF549152A03294E499BE /* LyricLaneApp.swift */,
+				D0B7BD94108F69C39C6BEF0D /* NowPlayingSession.swift */,
+				04B656D71635B55CE1FA09C5 /* SettingsManager.swift */,
+				A1C4B0F410A518253A040169 /* SpotifyAuthentication.swift */,
+				CB0269A86D5DFDE99B0A9EE5 /* Views */,
+				37A476CB032132E034F9025D /* Assets.xcassets */,
+				3EE059B6E27492331753899A /* PrivacyInfo.xcprivacy */,
+				DEFB062E9F867E38C254CBED /* Info.plist */,
 			);
 			name = App;
 			path = App;
 			sourceTree = "<group>";
 		};
-		94FC3373EEB1A362DEA6DFFB /* Products */ = {
+		9E0794C8C3AA9D9DC1653DF3 /* AppTests */ = {
 			isa = PBXGroup;
 			children = (
-				15562CEECB7FB2E708CA91C9 /* LyricLane.app */,
-				946711C7B0B2F4048D80ADDB /* LyricLaneWidgets.appex */,
-				86DA8F390F87E672E8ECFCEC /* LyricLaneTests.xctest */,
+				D342BA751853793149BEB657 /* SessionTests.swift */,
 			);
-			name = Products;
+			name = AppTests;
+			path = AppTests;
 			sourceTree = "<group>";
 		};
-		E7142BC448804273DFDB18D3 /* Frameworks */ = {
+		B90AA7346C8CE91DC76CA064 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				EA22600EBAC551CC8F02D95F /* iOS */,
+				3F345F2CB10F8B78CC49F63F /* iOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		EA22600EBAC551CC8F02D95F /* iOS */ = {
+		CB0269A86D5DFDE99B0A9EE5 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				20C01AD4B827961495A8ABB7 /* Foundation.framework */,
+				4318DF2D67E35108B2447CBE /* NowPlayingView.swift */,
+				6E93B90D5760AA31BA94E943 /* RootView.swift */,
+				B22E7664127D856BFAA25182 /* SettingsView.swift */,
 			);
-			name = iOS;
+			name = Views;
+			path = Views;
 			sourceTree = "<group>";
 		};
-		FFF6AA7E0485A8DE523A1683 /* Shared */ = {
+		D76E86F1EBCB13607D93EF1B = {
 			isa = PBXGroup;
 			children = (
-				820CFFF2BEBF07D3322C656D /* NowPlayingAttributes.swift */,
-				C8627233185E949BBE435D1C /* SyncIntent.swift */,
+				454A2269C4A04F59B2CFA36F /* Products */,
+				B90AA7346C8CE91DC76CA064 /* Frameworks */,
+				9B031ED2845332D1FD8BD37D /* App */,
+				FB18DD4D51F716F990058EFF /* Shared */,
+				6578F1B4893C23CAEBEA3F6F /* Widget */,
+				9E0794C8C3AA9D9DC1653DF3 /* AppTests */,
+			);
+			sourceTree = "<group>";
+		};
+		FB18DD4D51F716F990058EFF /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				FF8057B27AC4AC15C2B44B06 /* ActivityViews.swift */,
+				B429CAF7C23C331FCC6925E0 /* NowPlayingAttributes.swift */,
+				38D8AA05BE024DD48E4C5E9F /* SyncIntent.swift */,
 			);
 			name = Shared;
 			path = Shared;
@@ -225,34 +232,13 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		9A82979057E4A8232DFAD6D7 /* LyricLaneTests */ = {
+		11D4D83214FB15DD9B42757C /* LyricLaneWidgets */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CC121021B0244AC9EFF9A824 /* Build configuration list for PBXNativeTarget "LyricLaneTests" */;
+			buildConfigurationList = 293F6EFDC871A79570633832 /* Build configuration list for PBXNativeTarget "LyricLaneWidgets" */;
 			buildPhases = (
-				8C8B8C9EBE834FE05C85B28B /* Sources */,
-				6AE90D9436FD27B61362C567 /* Frameworks */,
-				51C7B47942B22676932B813A /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				741F08ED41D8C6ECDA8D424C /* PBXTargetDependency */,
-			);
-			name = LyricLaneTests;
-			packageProductDependencies = (
-				AABFD6CB163DEDE41D5B785A /* LyricsCore */,
-			);
-			productName = LyricLaneTests;
-			productReference = 86DA8F390F87E672E8ECFCEC /* LyricLaneTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		A03130383EE42A073839A465 /* LyricLaneWidgets */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 80A01E32AB2024C8F51D2CD4 /* Build configuration list for PBXNativeTarget "LyricLaneWidgets" */;
-			buildPhases = (
-				E848B9429390216FA5F5A3C0 /* Sources */,
-				FE43AAF0AC5E5A2DCF9D1AB8 /* Frameworks */,
-				47F24CE51E9C390365C176A1 /* Resources */,
+				D14E58DA168089DAADB6D0FB /* Sources */,
+				4BCF9A3B710FD52D3F8CC74F /* Frameworks */,
+				FD3AC24262DD741335051336 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -260,41 +246,62 @@
 			);
 			name = LyricLaneWidgets;
 			productName = LyricLaneWidgets;
-			productReference = 946711C7B0B2F4048D80ADDB /* LyricLaneWidgets.appex */;
+			productReference = 58F0C81F890ABE50E0F50AE1 /* LyricLaneWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		E3610BC6DDBC4E4C5AF3F706 /* LyricLane */ = {
+		EEDED2D45E195FCDB0615FE2 /* LyricLaneTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 077CAEB227F97789DD73C6F9 /* Build configuration list for PBXNativeTarget "LyricLane" */;
+			buildConfigurationList = EFA1D3F3813CFC815171876F /* Build configuration list for PBXNativeTarget "LyricLaneTests" */;
 			buildPhases = (
-				84E1CB72DC33D6E59CF905EA /* Sources */,
-				CE544C6D06CC31B572138BF0 /* Frameworks */,
-				E3050386B32A2D09776665C0 /* Resources */,
-				8EA816D0AC2BE4CD5B2FF964 /* Embed Foundation Extensions */,
+				6999091C10DFA5F11A195D07 /* Sources */,
+				1E9CCEB3B171E3BED6EF291C /* Frameworks */,
+				ADFFD27A5EA6EE590E533683 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				100007AED302F43093276AE1 /* PBXTargetDependency */,
+				BE5C4AB9B58FCF45AF943FBE /* PBXTargetDependency */,
+			);
+			name = LyricLaneTests;
+			packageProductDependencies = (
+				DDD8E980525677F40049E3AF /* LyricsCore */,
+			);
+			productName = LyricLaneTests;
+			productReference = 9F88FC7CD24032F1CFD34B14 /* LyricLaneTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F944353E132F82BD66475740 /* LyricLane */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 607AD6A0CD5FDFB0E671D10B /* Build configuration list for PBXNativeTarget "LyricLane" */;
+			buildPhases = (
+				38AE0EE3143A2743AE74BE8A /* Sources */,
+				54A6510EBC6A2C08675AEAF7 /* Frameworks */,
+				D45D40F99A1FD8889EA6A083 /* Resources */,
+				6AA316FB0EFBA4CB332862C0 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A4A067BE52494FD7077611E9 /* PBXTargetDependency */,
 			);
 			name = LyricLane;
 			packageProductDependencies = (
-				239103CEC222517E4AF10F3C /* LyricsCore */,
+				5358BC0E8E211B9C1A8538CB /* LyricsCore */,
 			);
 			productName = LyricLane;
-			productReference = 15562CEECB7FB2E708CA91C9 /* LyricLane.app */;
+			productReference = 5CD8A061D8EEBD792768DF1B /* LyricLane.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		2E1D8556376C5F44F3EFF880 /* Project object */ = {
+		EFBA643457433066A9CF15D3 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 2600;
 			};
-			buildConfigurationList = F027801E2B1243F4C767D327 /* Build configuration list for PBXProject "LyricLane" */;
+			buildConfigurationList = 6761D3D28377DBD755E6EA65 /* Build configuration list for PBXProject "LyricLane" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -302,108 +309,138 @@
 				en,
 				Base,
 			);
-			mainGroup = 2155F1E42CA3B5398507CE20;
+			mainGroup = D76E86F1EBCB13607D93EF1B;
 			minimizedProjectReferenceProxies = 0;
 			packageReferences = (
-				36AA225D363320063FF42AEA /* XCLocalSwiftPackageReference "LyricsCore" */,
+				C876BB7A118DB0E3F42C56FA /* XCLocalSwiftPackageReference "LyricsCore" */,
 			);
 			preferredProjectObjectVersion = 100;
-			productRefGroup = 94FC3373EEB1A362DEA6DFFB /* Products */;
+			productRefGroup = 454A2269C4A04F59B2CFA36F /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				E3610BC6DDBC4E4C5AF3F706 /* LyricLane */,
-				A03130383EE42A073839A465 /* LyricLaneWidgets */,
-				9A82979057E4A8232DFAD6D7 /* LyricLaneTests */,
+				F944353E132F82BD66475740 /* LyricLane */,
+				11D4D83214FB15DD9B42757C /* LyricLaneWidgets */,
+				EEDED2D45E195FCDB0615FE2 /* LyricLaneTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		47F24CE51E9C390365C176A1 /* Resources */ = {
+		ADFFD27A5EA6EE590E533683 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		51C7B47942B22676932B813A /* Resources */ = {
+		D45D40F99A1FD8889EA6A083 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DC0BC48A30B4AAA46BFAA8D7 /* Assets.xcassets in Resources */,
+				766CAB4F3C74A273D19C2CD0 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E3050386B32A2D09776665C0 /* Resources */ = {
+		FD3AC24262DD741335051336 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CC6F0571B5D8A95E11EC2591 /* Assets.xcassets in Resources */,
-				BF1CC3FFE36899DD0B4206F4 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		84E1CB72DC33D6E59CF905EA /* Sources */ = {
+		38AE0EE3143A2743AE74BE8A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2D05C9B071902EA38A8DB8A5 /* AppLog.swift in Sources */,
-				BBA2963A06116493FB086907 /* BackgroundManager.swift in Sources */,
-				1C83E416644D123D96422320 /* CarPlayManager.swift in Sources */,
-				4D48F33CD6D2BD54665F52F9 /* KeychainStore.swift in Sources */,
-				854DA9D2B38A58A449A42ED8 /* LiveActivityManager.swift in Sources */,
-				BF71DFAF2D074CCCA52B6BF0 /* LyricLaneApp.swift in Sources */,
-				ABEA021A451E791908C35FE6 /* NowPlayingSession.swift in Sources */,
-				2089E40CDE8188BEC0F04FBB /* SettingsManager.swift in Sources */,
-				6712EAA20C549A8D33B294DB /* SpotifyAuthentication.swift in Sources */,
-				A058411D426219E72681EF15 /* NowPlayingView.swift in Sources */,
-				861B4422704DC3B2050623A8 /* RootView.swift in Sources */,
-				32F6C74E9A3A93468719738F /* SettingsView.swift in Sources */,
-				46757CE5FA18418601E6DDBE /* NowPlayingAttributes.swift in Sources */,
-				052B1F02FF92CC0C0C87021D /* SyncIntent.swift in Sources */,
+				AE9C153A332E996262D8C9FA /* AppLog.swift in Sources */,
+				FC42CD3887823BCEC50FACDE /* BackgroundAudio.swift in Sources */,
+				F818FDFC2D159AD2E78F90B7 /* BackgroundManager.swift in Sources */,
+				F2C54C4C70E0015E13501BD4 /* CarPlayManager.swift in Sources */,
+				E92B270F69EC56BA4F5FAFDF /* KeychainStore.swift in Sources */,
+				9D654B2E6E82FB25386FD570 /* LiveActivityManager.swift in Sources */,
+				A641FB1CB5AB38A1D1031CC0 /* LyricLaneApp.swift in Sources */,
+				19D8F726FA8529BFDE8226C7 /* NowPlayingSession.swift in Sources */,
+				1BD76B644F9BF2A5499D4E21 /* SettingsManager.swift in Sources */,
+				BC5F66D698173472B770D9C4 /* SpotifyAuthentication.swift in Sources */,
+				2BF6970FCAE870A2E67E7E0A /* NowPlayingView.swift in Sources */,
+				86A91FD57BA698A6D4EBB927 /* RootView.swift in Sources */,
+				68AF239BB7DC3C72918A1874 /* SettingsView.swift in Sources */,
+				9282317922E9DCC464418DC1 /* ActivityViews.swift in Sources */,
+				F0E3781149F1F4D9FD0A2273 /* NowPlayingAttributes.swift in Sources */,
+				DFECC9DF2769731227640BBC /* SyncIntent.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		8C8B8C9EBE834FE05C85B28B /* Sources */ = {
+		6999091C10DFA5F11A195D07 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				034CE883A06210717A0E1C7E /* SessionTests.swift in Sources */,
+				927BAF5DA73D0C299AD8EBD2 /* SessionTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E848B9429390216FA5F5A3C0 /* Sources */ = {
+		D14E58DA168089DAADB6D0FB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5B0F10185526DDC9E6E64FB8 /* NowPlayingAttributes.swift in Sources */,
-				DB811D92CB44AEB93D8F374E /* SyncIntent.swift in Sources */,
-				F46916F5D78603C993C10A69 /* LyricLaneWidgets.swift in Sources */,
+				CF06DC6B2F93031364F29673 /* ActivityViews.swift in Sources */,
+				CEF300AB4D27A1EE3014914A /* NowPlayingAttributes.swift in Sources */,
+				DFD3CC693F1173E3C88E219F /* SyncIntent.swift in Sources */,
+				E40E88615664D0660D70E5EA /* LyricLaneWidgets.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		100007AED302F43093276AE1 /* PBXTargetDependency */ = {
+		A4A067BE52494FD7077611E9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = LyricLaneWidgets;
-			target = A03130383EE42A073839A465 /* LyricLaneWidgets */;
-			targetProxy = B2E5D36730CB3FA1B37D61D9 /* PBXContainerItemProxy */;
+			target = 11D4D83214FB15DD9B42757C /* LyricLaneWidgets */;
+			targetProxy = B4755FC02E44B7B7712ABD91 /* PBXContainerItemProxy */;
 		};
-		741F08ED41D8C6ECDA8D424C /* PBXTargetDependency */ = {
+		BE5C4AB9B58FCF45AF943FBE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = LyricLane;
-			target = E3610BC6DDBC4E4C5AF3F706 /* LyricLane */;
-			targetProxy = 00E2E5D781C932334BF6EAC2 /* PBXContainerItemProxy */;
+			target = F944353E132F82BD66475740 /* LyricLane */;
+			targetProxy = 17D58B0F0DE5B8E4EA388374 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		013E65AC0350811A87DC07CE /* Debug */ = {
+		1C2368A5E5CC4DC97F2C65A2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lyriclane.app.tests;
+				SDKROOT = iphoneos;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LyricLane.app/LyricLane";
+			};
+			name = Debug;
+		};
+		2BD39C120A93FD5DC72BCD6A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				INFOPLIST_FILE = Widget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.lyriclane.app.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3F6852A8B5583FCF7F906807 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -472,7 +509,7 @@
 			};
 			name = Debug;
 		};
-		1AE7FEFD06321E557FDC7A3C /* Debug */ = {
+		829CA75E8FD6ED76EEE0C920 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -485,21 +522,7 @@
 			};
 			name = Debug;
 		};
-		1F05FABC6984E5797239124E /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.lyriclane.app.tests;
-				SDKROOT = iphoneos;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LyricLane.app/LyricLane";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		971FB706AF8B1DADFE92BF42 /* Release */ = {
+		8D27EA1BF8ECCC154D3AA113 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -561,7 +584,38 @@
 			};
 			name = Release;
 		};
-		A888D75632B0BCFF0B31A6DC /* Debug */ = {
+		BB5ECD7052BD93C860DAAB9F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.lyriclane.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EBC14A3A1F6FB34418975AFB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.lyriclane.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F540F4A88DA8DDF4AFF5A0DC /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -571,89 +625,45 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.lyriclane.app.tests;
 				SDKROOT = iphoneos;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LyricLane.app/LyricLane";
-			};
-			name = Debug;
-		};
-		E26ACD1ADE11028A41EABCB6 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				INFOPLIST_FILE = Widget/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.lyriclane.app.widgets;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
-		};
-		E86AA3DBDD7CDCC20DDB2DE0 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				INFOPLIST_FILE = App/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.lyriclane.app;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		F2CE662E1271632DC521C64B /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				INFOPLIST_FILE = App/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.lyriclane.app;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		077CAEB227F97789DD73C6F9 /* Build configuration list for PBXNativeTarget "LyricLane" */ = {
+		293F6EFDC871A79570633832 /* Build configuration list for PBXNativeTarget "LyricLaneWidgets" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				E86AA3DBDD7CDCC20DDB2DE0 /* Release */,
-				F2CE662E1271632DC521C64B /* Debug */,
+				2BD39C120A93FD5DC72BCD6A /* Release */,
+				829CA75E8FD6ED76EEE0C920 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		80A01E32AB2024C8F51D2CD4 /* Build configuration list for PBXNativeTarget "LyricLaneWidgets" */ = {
+		607AD6A0CD5FDFB0E671D10B /* Build configuration list for PBXNativeTarget "LyricLane" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				E26ACD1ADE11028A41EABCB6 /* Release */,
-				1AE7FEFD06321E557FDC7A3C /* Debug */,
+				EBC14A3A1F6FB34418975AFB /* Release */,
+				BB5ECD7052BD93C860DAAB9F /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CC121021B0244AC9EFF9A824 /* Build configuration list for PBXNativeTarget "LyricLaneTests" */ = {
+		6761D3D28377DBD755E6EA65 /* Build configuration list for PBXProject "LyricLane" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				1F05FABC6984E5797239124E /* Release */,
-				A888D75632B0BCFF0B31A6DC /* Debug */,
+				3F6852A8B5583FCF7F906807 /* Debug */,
+				8D27EA1BF8ECCC154D3AA113 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F027801E2B1243F4C767D327 /* Build configuration list for PBXProject "LyricLane" */ = {
+		EFA1D3F3813CFC815171876F /* Build configuration list for PBXNativeTarget "LyricLaneTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				013E65AC0350811A87DC07CE /* Debug */,
-				971FB706AF8B1DADFE92BF42 /* Release */,
+				F540F4A88DA8DDF4AFF5A0DC /* Release */,
+				1C2368A5E5CC4DC97F2C65A2 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -661,22 +671,22 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		36AA225D363320063FF42AEA /* XCLocalSwiftPackageReference "LyricsCore" */ = {
+		C876BB7A118DB0E3F42C56FA /* XCLocalSwiftPackageReference "LyricsCore" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = LyricsCore;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		239103CEC222517E4AF10F3C /* LyricsCore */ = {
+		5358BC0E8E211B9C1A8538CB /* LyricsCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = LyricsCore;
 		};
-		AABFD6CB163DEDE41D5B785A /* LyricsCore */ = {
+		DDD8E980525677F40049E3AF /* LyricsCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = LyricsCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = 2E1D8556376C5F44F3EFF880 /* Project object */;
+	rootObject = EFBA643457433066A9CF15D3 /* Project object */;
 }

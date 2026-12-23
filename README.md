@@ -1,19 +1,20 @@
 # LyricLane
 
-An iPhone app that detects what Spotify is playing, finds synced lyrics and follows the song without any input. In the car, it puts the song, artist and progress on the CarPlay Dashboard.
+An iPhone app that detects what Spotify is playing, finds synced lyrics and follows the song without any input. In the car, the current lyric line, song and progress appear on the CarPlay Dashboard as a Live Activity.
 
-**Lyrics appear on the iPhone, not on the CarPlay screen.** Apple's CarPlay guide says: "Never show song lyrics on the CarPlay screen." [docs/PLATFORM-LIMITS.md](docs/PLATFORM-LIMITS.md) explains this and the other limits.
+**This build is for private use on your own phone.** It shows lyrics in CarPlay and plays silence to stay awake, which Apple would reject in a published app. [docs/PLATFORM-LIMITS.md](docs/PLATFORM-LIMITS.md) has the details.
 
 ## Before you use it
 
-- **Spotify's rules are against this kind of app.** Its [compliance page](https://developer.spotify.com/compliance-tips) lists syncing its recordings with lyrics as something that breaks its policy. Spotify could disable your Client ID. Read the current [policy](https://developer.spotify.com/policy) and decide for yourself. Don't publish the app without Spotify's written permission.
-- **The app must stay open on the phone to follow every song.** iOS suspends it shortly after you leave it or lock the screen.
-- **Reading lyrics while driving is dangerous.** The phone view is for passengers.
+- **Lyrics in the car are for passengers.** Reading while driving is dangerous. **Settings > Lyrics on CarPlay** turns them off.
+- **Private use does not change Spotify's rules.** Its [compliance page](https://developer.spotify.com/compliance-tips) lists syncing its recordings with lyrics as something that breaks its policy, so it could disable your Client ID.
+- **It appears on the Dashboard, not as a full-screen CarPlay app.** There is no LyricLane icon in the car.
 
 ## What you need
 
-- A Mac with Xcode 26 or later, and an iPhone on iOS 18 or later. The CarPlay Dashboard card needs iOS 26.
-- An Apple ID added to Xcode. A free one works, but the app then expires after 7 days and must be reinstalled.
+- An iPhone on iOS 26 or later for CarPlay. The app itself runs on iOS 18.
+- A Mac with Xcode 26 or later. Without one, see [Install without a Mac](#install-without-a-mac).
+- An Apple ID. With a free one the app stops opening after 7 days and must be installed again. A paid developer account ($99 a year) extends that to a year.
 - Spotify Premium on the account that owns the Spotify developer app.
 
 ## 1. Create a Spotify app
@@ -34,6 +35,10 @@ An iPhone app that detects what Spotify is playing, finds synced lyrics and foll
 
 No entitlements are needed, so there is no entitlements file.
 
+### Install without a Mac
+
+Each successful GitHub Actions run attaches `LyricLane-unsigned.ipa`. Tools such as [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io) can sign it with your Apple ID and install it from Windows. They are third-party tools that ask for your Apple ID, so consider using a separate one. This route has not been tested with this app.
+
 ## 3. Lyrics sources
 
 | Source | Setup | Timing |
@@ -50,7 +55,9 @@ To add a source, conform to `LyricsProvider` and list it in `SettingsManager.mak
 1. In **Shortcuts > Automation**, create one for **CarPlay > Connects**, set to **Run Immediately**.
 2. Add LyricLane's **Sync Now Playing** action.
 
-When CarPlay connects, the current song goes onto the Dashboard. For it to keep following, open LyricLane on the phone and leave it open. The app keeps the screen on while music plays.
+When CarPlay connects, the current song should go onto the Dashboard and keep following with the phone locked. iOS may refuse to start background audio this way. If the card stops after about 30 seconds, open LyricLane once at the start of the drive while music plays, then lock the phone.
+
+It stops ten minutes after the music does. Swiping the app away in the app switcher also stops it.
 
 ## 5. Test CarPlay
 
@@ -59,9 +66,10 @@ When CarPlay connects, the current song goes onto the Dashboard. For it to keep 
 **In the car:**
 
 1. Connect CarPlay and open its Dashboard, the split-screen view.
-2. Play a song in Spotify with LyricLane open on the phone. The card shows title, artist and progress.
+2. Play a song in Spotify, open LyricLane, then lock the phone. The card shows the current line, song and progress.
 3. Skip, pause and seek. The card should follow within about 4 seconds.
-4. Lock the phone. After about 30 seconds the app is suspended. When the song should have ended, the card says "Song may have changed".
+4. Let a song end with the phone locked. The next song's lyrics should start on their own.
+5. If the card says "Song may have changed", iOS suspended the app. Open it once to continue.
 
 If lyrics run early or late, adjust **Settings > Offset**. **Settings > Diagnostics** shows the log.
 
@@ -81,6 +89,6 @@ If lyrics run early or late, adjust **Settings > Offset**. **Settings > Diagnost
 | Sync | `LyricsSynchronizer` |
 | Coordination | `NowPlayingSession` |
 | CarPlay | `CarPlayManager` (connection status), `LiveActivityManager`, `Widget/` |
-| Background | `BackgroundManager`, `Shared/SyncIntent` |
+| Background | `BackgroundAudio`, `BackgroundManager`, `Shared/SyncIntent` |
 
 `LyricsCore/` has no Apple UI code. `App/`, `Shared/` and `Widget/` are the iOS layer.

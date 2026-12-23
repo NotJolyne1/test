@@ -1,8 +1,7 @@
 import AVFAudio
 import Observation
 
-/// Reports whether audio is routed to CarPlay. This works for any app without an entitlement and
-/// never activates an audio session, which would interrupt Spotify.
+/// Reports whether audio is routed to CarPlay. This works for any app without an entitlement.
 ///
 /// The app has no CarPlay scene on purpose: see docs/PLATFORM-LIMITS.md. What appears in the car
 /// is the Live Activity, which iOS places on the CarPlay Dashboard.

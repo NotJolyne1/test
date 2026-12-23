@@ -32,6 +32,8 @@ final class SettingsManager {
     var usesLRCLIB: Bool { didSet { defaults.set(usesLRCLIB, forKey: "usesLRCLIB") } }
     var keepsScreenOn: Bool { didSet { defaults.set(keepsScreenOn, forKey: "keepsScreenOn") } }
     var showsLiveActivity: Bool { didSet { defaults.set(showsLiveActivity, forKey: "showsLiveActivity") } }
+    var showsLyricsInCar: Bool { didSet { defaults.set(showsLyricsInCar, forKey: "showsLyricsInCar") } }
+    var followsWhenLocked: Bool { didSet { defaults.set(followsWhenLocked, forKey: "followsWhenLocked") } }
     private(set) var musixmatchKey: String
 
     init(defaults: UserDefaults = .standard, keychain: KeychainStore = KeychainStore()) {
@@ -46,6 +48,7 @@ final class SettingsManager {
         defaults.register(defaults: [
             "fontSize": 28.0, "prefersWordTiming": true, "usesLRCLIB": true,
             "keepsScreenOn": true, "showsLiveActivity": true,
+            "showsLyricsInCar": true, "followsWhenLocked": true,
         ])
         clientID = defaults.string(forKey: "clientID") ?? ""
         lyricOffset = defaults.double(forKey: "lyricOffset")
@@ -55,6 +58,8 @@ final class SettingsManager {
         usesLRCLIB = defaults.bool(forKey: "usesLRCLIB")
         keepsScreenOn = defaults.bool(forKey: "keepsScreenOn")
         showsLiveActivity = defaults.bool(forKey: "showsLiveActivity")
+        showsLyricsInCar = defaults.bool(forKey: "showsLyricsInCar")
+        followsWhenLocked = defaults.bool(forKey: "followsWhenLocked")
         let stored = try? keychain.data(Self.musixmatchAccount)
         musixmatchKey = stored.map { String(decoding: $0, as: UTF8.self) } ?? ""
     }

@@ -4,7 +4,9 @@ Researched December 2026. Apple's, Spotify's and Musixmatch's sites could not be
 
 ## Can lyrics appear in CarPlay?
 
-No, not within Apple's rules. The [CarPlay Developer Guide](https://developer.apple.com/download/files/CarPlay-Developer-Guide.pdf) (October 2026) says under its guidelines for audio apps: "Never show song lyrics on the CarPlay screen."
+Not in a published CarPlay app. The [CarPlay Developer Guide](https://developer.apple.com/download/files/CarPlay-Developer-Guide.pdf) (October 2026) says under its guidelines for audio apps: "Never show song lyrics on the CarPlay screen."
+
+That guide sets the terms for apps Apple approves. A Live Activity needs no approval, so a privately installed app can technically show lyrics there, and this one does. Turn off **Lyrics on CarPlay** before giving the app to anyone else.
 
 | Approach | Result |
 |---|---|
@@ -14,8 +16,6 @@ No, not within Apple's rules. The [CarPlay Developer Guide](https://developer.ap
 | Now Playing screen | It belongs to the app playing audio, which is Spotify. There is no public way to add text to another app's screen.† |
 | **Live Activity on the Dashboard** | **Used here.** It works for any app from iOS 26, with no entitlement. It cannot be interactive in CarPlay. |
 
-The lyrics rule is written for CarPlay audio apps. It does not name Live Activities. This app applies it to them as well, because the driver sees the same screen. The card shows title, artist and progress only.
-
 The app contains no CarPlay scene. Without the entitlement it would never appear in a car, and including it would only look like CarPlay support.
 
 ### What needs Apple's approval
@@ -24,19 +24,20 @@ Nothing in this app does. A native CarPlay app would need a [category entitlemen
 
 ## Background operation
 
-iOS has no background mode for watching another app's playback. The app uses these permitted mechanisms:
+iOS has no background mode for watching another app's playback. The app uses these mechanisms:
 
 | Mechanism | What it gives |
 |---|---|
-| Open on the phone | Full operation. This is the only way to follow every song. |
+| Open on the phone | Full operation. |
+| Silent audio loop | Full operation while locked. On by default, for private use only. |
 | Background task | About 30 seconds after leaving the app.† Lyrics continue on the Lock Screen for that time. |
 | Live Activity | The progress bar keeps moving while the app is suspended. Marked out of date when the song should have ended. Lasts up to eight hours. |
 | Shortcuts automation or sync button | Wakes the app once to check the current song. |
 | Background refresh | Occasional checks at times iOS chooses, often long apart. |
 
-Playing silent audio or claiming to need location would keep the app awake, but both misuse those modes, so they are not used.
+The silent loop uses the documented audio background mode and mixes with Spotify rather than pausing it. App Review rejects this use because the app has nothing to play. **Keep Following When Locked** turns it off. It is not a guarantee: iOS can still close the app when memory is short, and after a restart or a swipe in the app switcher it must be opened again.
 
-A server could follow Spotify and send updates to the Live Activity by push. That is the supported way to keep the CarPlay card current with the phone locked. It needs a paid Apple developer account, a server you run and your Spotify token stored on it, so it is not included.
+A server could follow Spotify and send updates to the Live Activity by push. That is Apple's supported way to keep the card current with the phone locked. It needs a paid Apple developer account, a server you run and your Spotify token stored on it, so it is not included.
 
 ## Spotify
 
@@ -44,7 +45,7 @@ A server could follow Spotify and send updates to the Live Activity by push. Tha
 - **Development Mode:** since [February 2026](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security) the app owner needs Premium, each developer gets one Client ID, and each app allows five users. New apps can use fewer endpoints. The app relies on the player endpoints (`/me/player`), whose place on the reduced list could not be confirmed.
 - **Sign-in:** refresh tokens [expire six months after sign-in](https://developer.spotify.com/blog/2026-06-18-refresh-token-expiration), so you will need to reconnect about twice a year.
 - **No push updates:** the Web API has to be polled. The app asks every 4 seconds while playing, sooner near the end of a song, less often when paused or in Low Power Mode, and waits as long as Spotify asks when rate limited.
-- **iOS SDK not used:** it reports playback instantly, but Spotify advises disconnecting when the app goes inactive, and connecting can require switching to Spotify. It would not solve background use, and the Web API also covers other devices.
+- **iOS SDK not used:** it reports playback instantly, but Spotify advises disconnecting when the app goes inactive, and connecting can require switching to Spotify. The Web API also covers other devices.
 
 ## Sync accuracy
 
