@@ -37,7 +37,16 @@ No entitlements are needed, so there is no entitlements file.
 
 ### Install without a Mac
 
-Each successful GitHub Actions run attaches `LyricLane-unsigned.ipa`. Tools such as [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io) can sign it with your Apple ID and install it from Windows. They are third-party tools that ask for your Apple ID, so consider using a separate one. This route has not been tested with this app.
+This uses [Sideloadly](https://sideloadly.io), a third-party tool that signs the app with your Apple ID. Consider using a separate Apple ID for it. This route has not been tested with this app.
+
+1. On GitHub, open this repository's **Actions** tab, then the newest run whose **package** job passed. Sign in, download **LyricLane-unsigned** under **Artifacts** and unzip it to get `LyricLane-unsigned.ipa`.
+2. Install iTunes and iCloud from Apple's website, not the Microsoft Store versions. Then install Sideloadly.
+3. Connect the iPhone by USB and tap **Trust** on it.
+4. Drag the `.ipa` into Sideloadly, enter your Apple ID and press **Start**. **Do not use the option to remove app extensions or PlugIns.** The CarPlay card is an extension.
+5. On the iPhone, turn on **Settings > Privacy & Security > Developer Mode** and restart. Then trust your Apple ID under **Settings > General > VPN & Device Management**.
+6. Open LyricLane, paste your Client ID and tap **Connect Spotify**.
+
+With a free Apple ID, repeat steps 3 and 4 every 7 days. Your settings stay if you use the same Apple ID and do not delete the app first.
 
 ## 3. Lyrics sources
 
