@@ -46,7 +46,13 @@ This uses [Sideloadly](https://sideloadly.io), a third-party tool that signs the
 5. On the iPhone, turn on **Settings > Privacy & Security > Developer Mode** and restart. Then trust your Apple ID under **Settings > General > VPN & Device Management**.
 6. Open LyricLane, paste your Client ID and tap **Connect Spotify**.
 
-With a free Apple ID, repeat steps 3 and 4 every 7 days. Your settings stay if you use the same Apple ID and do not delete the app first.
+**Automatic renewal.** A free Apple ID's signature lasts 7 days. Sideloadly's background helper can renew it before then, so you don't have to reinstall:
+
+1. While the iPhone is on USB, turn on Wi-Fi sync for it in iTunes.
+2. Turn on automatic refresh in Sideloadly and let it start with Windows.
+3. Have the PC on and the iPhone on the same Wi-Fi at some point every few days.
+
+If a renewal is missed, the app stops opening until you repeat steps 3 and 4. Your settings stay if you use the same Apple ID and do not delete the app first.
 
 ## 3. Lyrics sources
 
