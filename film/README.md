@@ -9,7 +9,8 @@ No stock, templates or generated footage: geometry, type, light and lens are com
 | `engine.py` | renderer: each frame averages many full renders at jittered time, lens, pixel and light positions (real motion blur, depth of field, soft shadows) |
 | `meshes.py` | bevelled 3D type built from font outlines; primitives |
 | `lib.py`, `kicks.py` | tempo grid (165 BPM), measured hits, easing, camera paths |
-| `act1.py` … `act5.py` | the scenes (`act5.py` is Opus 5.6 vs GPT-6.3 Astra) |
+| `act1.py` … `act6.py` | the scenes (`act5.py` is Opus 5.6 vs GPT-6.3 Astra, `act6.py` the song, the quotes and the credit) |
+| `groove.py` | the beat engine: camera, time and transitions driven by the measured hits |
 | `labels.py` | the headlines |
 | `render.py` | shot list, chunked multi-process render, final mux |
 | `SOURCES.md` | every number on screen and its source |

@@ -90,12 +90,13 @@ def pages(t):
     tum=(1-e)+ex*1.6; R=np.einsum('nij,njk->nik',ry(_sh['jr']+tum*(_sh['s']*5)),np.einsum('nij,njk->nik',rx(tum*np.sin(_sh['a']*3)*1.5),rz(tum*np.cos(_sh['a']*2)*1.3)))
     vis=(t>ld-d)
     col=np.where((i%100==99)[:,None],CLAY*1.2,IVORY*(.93+.07*_sh['s'])[:,None])
+    eye=path(t,[(_t4-.02,(-1.3,.9,8.0)),(TICKS[46],(1.9,2.6,13.4),'c'),(TICKS[53],(5.4,5.6,15.4),'c'),(TICKS[61]+.05,(3.2,8.4,6.6),'c')])
+    vis=vis&((np.linalg.norm(pos-eye,axis=1)>6.8)|(e>.97))        # nothing flaps against the lens
     I.add('chip',trs(pos,[1.55,.0118,2.1],R)[vis],col[vis],0,.82,pat=0)
     cnt=int(np.sum(t>ld)); cc=int(np.sum(CUR['t']>ld)); top=.01+cnt*th
     I.add('plane',trs([0,0,0],[160,1,160]),(.80,.765,.70),0,.75,pat=3)
     k=200000 if cc>=490 else 100000+200*cc; f=eo(lin(t,_t4-.05,_t4+.5),6)
     if ex<.97: text(I,'numb',f'{k:,}',(1.75,.12+.60*top,-1.2-ex*8),2.45,CLAY*1.02,align=0,ext=.10,rough=.5,tnum=True,per=lambda j,m:((0,(1-eo(lin(t,_t4+j*.03-.05,_t4+j*.03+.45),7))*-4.2,0),1))
-    eye=path(t,[(_t4-.02,(-1.3,.9,8.0)),(TICKS[46],(1.9,2.6,13.4),'c'),(TICKS[53],(5.4,5.6,15.4),'c'),(TICKS[61]+.05,(3.2,8.4,6.6),'c')])
     at=path(t,[(_t4-.02,(3.0,1.0,0)),(TICKS[46],(3.7,2.0,-.8),'c'),(TICKS[53],(3.6,3.9,-1.0),'c'),(TICKS[61],(0,4.6,-.5),'c')])
     return dict(inst=I,eye=eye,at=at,fov=40,ap=.045,focus=np.linalg.norm(eye-np.array([0,min(top,at[1]),.8])),sr=11,sc=(0,3,0),amb=.62,boxes=[((-9,13,8),(2,0,2),(0,1.8,-1.8),(10,9.3,8.3),.2),((10,6,3),(0,0,3),(0,2.5,0),(.8,.78,.74),.4)],**{k:np.array(v)*.62 if k[:3] in('sky','fog','bgT') and k!='fogD' else v for k,v in CYC.items()},refl=0,
         post=dict(expo=1.14,bloom=.05,streak=0.,grain=.03,vig=.30,th=2.2,ca=.0008,flash=float(ei(lin(t,17.05,17.44),4))*.9,flashC=(.93,.90,.84)))

@@ -25,10 +25,6 @@ that could not be opened from the build machine, so it was confirmed through ind
 | 95.0 % | Fable 5 | benchmark | secondary |
 | Beats Opus 5.5 on all 11 tests; same price | Opus 5.6 is higher on every one of the 11 rows of the launch table | benchmark, price | primary: anthropic.com/news/claude-opus-5-6 (Dec 21, 2026) |
 | Working computer in 10 minutes, 3 of 5 tries | "managed to build a working (if slow) virtual computer in three out of five attempts" | Anthropic's own test | primary: same page |
-| 58.7 → 79.3 | Terminal-Bench-Science 0.1, Opus 5.5 → 5.6 | benchmark | primary: same table |
-| 39.4 → 82.2 | RoboDojo Sim, Anthropic's own runs | benchmark | primary: same table |
-| 65.3 → 91.4 | BenchCAD 2.1, with tools | benchmark | primary: same table |
-| 3 months | Opus 5.5 (Sep 22, 2026) → Opus 5.6 (Dec 21, 2026) | dates | primary: both launch pages |
 | $4 vs $8 | input price per million tokens, Opus 5.6 vs GPT-6.3 Astra (output $20 vs $40) | price | Opus: Anthropic; Astra: several price trackers quoting OpenAI, whose own page could not be opened from the build machine. Astra costs more above 272K input tokens |
 
 ## Opus 5.6 vs GPT-6.3 Astra (all primary: Anthropic's launch table)
@@ -48,8 +44,20 @@ that could not be opened from the build machine, so it was confirmed through ind
 benchmark: outside reports have Astra ahead on some others (ARC-AGI-3 at maximum effort, for example), and a narrower coding gap in
 Artificial Analysis's own FrontierCode run. Gemini 4 Neon, not shown, leads AutomationBench with 71.0%.
 
+## Quotes and the song
+
+| On screen | What it is | Where it was checked |
+|---|---|---|
+| "Defenders finally have a chance to win, decisively." Bobby Holley, Firefox CTO, on Claude Mythos Preview, April 2026 | From Mozilla's post "The zero-days are numbered" (Firefox 150) | Mozilla's blog could not be opened from the build machine; same wording in PC Gamer's headline and on simonwillison.net (search results) |
+| 271 security bugs found, all fixed | Firefox 150 "includes fixes for 271 vulnerabilities identified during this initial evaluation" with an early Claude Mythos Preview | Same post, reported by SecurityWeek, Help Net Security and others. Few were given their own CVE, and Holley also said a top human researcher could have found each of them |
+| "Claude Opus 5.6 found new security bugs in Firefox code we had already extensively scanned." Christian Holler, Principal Engineer, Mozilla | Customer quote, first sentence, unedited | primary: anthropic.com/news/claude-opus-5-6 |
+| 3,466,260 numbers | samples in the 78.6 seconds used, at 44,100 a second, both channels mixed to one | measured from the track |
+| the opening bars, the landscape, the twelve closing rays | loudness and frequency content of the track itself (`song_data.npz`) | measured from the track |
+
+The people quoted did not take part in this film and have not endorsed it.
+
 Notes
-- The dial, staircase, towers, price stacks and hundred-slab scenes are drawn to scale from these numbers (true zero baselines, true tile counts, true dates).
+- The dial, staircase, towers, price stacks and the globe's 271 panels are drawn to scale from these numbers (true zero baselines, true tile counts, true dates).
 - SWE-bench Verified scores were published over two years with differing scaffolds and settings, so read them as reported results, not one controlled run.
 - The Harvey LAB towers are drawn from an Elo of zero, which is a drawing choice: Elo has no natural zero.
 - The drum shows general releases from April to November 2026; restricted Mythos models are left out.
