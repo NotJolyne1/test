@@ -184,13 +184,14 @@ class Engine:
         for n,v in k.items():
             if n in p: 
                 u=p[n]; u.value=tuple(np.asarray(v,float).ravel().tolist()) if np.ndim(v) else v
-    def frame(s,scene,t,fps,N=12,shutter=.5,seed=0,overlay=None):
+    def frame(s,scene,t,fps,N=12,shutter=.5,seed=0,overlay=None,frame=None):
         """scene(t)->dict(cam=..,inst=Inst,...)"""
         CUR['t']=t; c=s.c; s.af.use(); s.af.clear(0,0,0,0); rs=np.random.RandomState(7); 
         px=[((i+.5)/N, (i*0.61803399+.5)%1) for i in range(N)]
         last=None
+        ty,fz=frame if frame else (0,1)
         for i in range(N):
-            ts=t+shutter/fps*((i+.5)/N-.5); S=scene(ts); last=S; I=S['inst']; L=s.upload(I)
+            ts=t+shutter/fps*((i+.5)/N-.5); S=dict(scene(ts)); S['shift']=(S.get('shift',(0,0))[0]/fz,S.get('shift',(0,0))[1]+ty); S['fov']=np.degrees(2*np.arctan(np.tan(np.radians(S.get('fov',35))/2)*fz)); last=S; I=S['inst']; L=s.upload(I)
             ang=2*np.pi*((i*0.61803399)%1); rad=np.sqrt((i+.5)/N); lens=np.array([np.cos(ang),np.sin(ang)])*rad*S.get('ap',0)
             e=np.array(S['eye'],float); f=S.get('fov',35); foc=S.get('focus',np.linalg.norm(np.array(S['at'],float)-e))
             V,r,u,fw=view(e,S['at'],S.get('up',(0,1,0)),S.get('roll',0)); e2=e+r*lens[0]+u*lens[1]

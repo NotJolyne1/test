@@ -38,28 +38,39 @@ def needle(t):
     return dict(inst=I,eye=eye+wob(t,.012,1.1),at=at,fov=path(t,[(_t6,(46,)),(b(60),(38,),ss)])[0],ap=.016,focus=np.linalg.norm(eye-_nd)-.1*sp,sr=7,sc=_nd,near=.04,lamps=[(_nd-np.array([.2,.8,0]),_nd+np.array([.2,.8,0]),HOT*1.5*h)],
         boxes=[((-7,8,4),(1.4,0,1.2),(0,1.2,-1.0),(10,7.8,5.4),.25),((6,5,-9),(2,0,1),(0,2,0),(7,4.6,2.6),.3)],skyT=(.05,.037,.025),skyH=(.04,.026,.015),fog=(.040,.025,.013),bgG=(.09,.05,.02),fogD=.045,amb=1.,refl=0,post=dict(bloom=.16,streak=.09,grain=.04,vig=.55))
 # ───────────────────────────────────────── 07 · TILES ─ Claude 3.5 Sonnet, on a mechanical relief wall
-_t7=b(64); TW,TH=88,50; _bm={k:bitmap(k,f,TW,TH,p) for k,f,p in(('3.5','serifb',.07),('33.4','numb',.07),('49.0','numb',.07))}
+_t7=b(64); TW,TH=88,50; _bm={k:bitmap(k,f,TW,TH,p) for k,f,p in(('3.5','serifb',.07),)}
 def _arrow():
     from PIL import Image,ImageDraw
     im=Image.new('L',(TW*8,TH*8)); d=ImageDraw.Draw(im); P=np.array([(0,0),(0,17),(4.1,13.2),(6.9,19.6),(9.6,18.4),(6.9,12.2),(12.4,12.2)])*17+np.array([240,30]); d.polygon([tuple(p) for p in P],fill=255); return np.asarray(im.resize((TW,TH),Image.BOX),float)/255
 _bm['arrow']=_arrow()
 _ix,_iy=np.meshgrid(np.arange(TW),np.arange(TH)); _tx=(_ix-TW/2+.5).ravel(); _ty=(TH/2-.5-_iy).ravel(); _tn=np.random.RandomState(5).rand(TW*TH)
-def tiles(t):
-    I=Inst(); s=.2; seq=[(b(64),'3.5',(-20,0)),(b(67),'33.4',(-40,-10)),(b(70),'49.0',(35,12)),(b(73),'arrow',(0,-28))]
-    h=np.zeros(TW*TH); spin=np.zeros(TW*TH); prev=np.zeros(TW*TH); edge=np.zeros(TW*TH)
+def glyphs():
+    from PIL import Image,ImageDraw
+    k=8; im=Image.new('L',(TW*k,TH*k)); d=ImageDraw.Draw(im); R=lambda a,b_,c,e,f:d.rounded_rectangle([a*k,b_*k,c*k,e*k],radius=2*k,fill=f)
+    R(18,3,70,38,255); R(21,6,67,35,0); d.rectangle([39*k,38*k,49*k,43*k],fill=255); R(30,43,58,47,255); g=Image.new('L',im.size); q=ImageDraw.Draw(g)      # a computer
+    q.line([(28*k,13*k),(36*k,20*k),(28*k,27*k)],fill=255,width=4*k,joint='curve'); q.rectangle([40*k,25*k,52*k,28*k],fill=255)                              # its prompt
+    f=lambda x:np.asarray(x.resize((TW,TH),Image.BOX),float)/255; return f(im),f(g)
+_bm['pc'],_scr=glyphs(); _bm['10 min']=bitmap('10 min','numb',TW,TH,.06)
+def wall(t,seq,rings,T0,T1,ground,face,glow=None,world=None,light=1.):
+    I=Inst(); s=.2; h=np.zeros(TW*TH); spin=np.zeros(TW*TH); edge=np.zeros(TW*TH)
     for T,k,c in seq:
         d=np.hypot(_tx-c[0],_ty-c[1]); loc=T-.10+d*.0062+_tn*.03; x=cl((t-loc)/.34); e=np.where(x>0,1-np.exp(-6*x)*np.cos(9*x),0); e=np.where(x>=1,1,e); tgt=_bm[k].ravel()
-        h=h*(1-e)+tgt*e; spin+=np.pi*2*0+np.where((x>0)&(x<1),np.sin(np.pi*x),0)*.9; edge=np.maximum(edge,np.where((x>0)&(x<1),np.sin(np.pi*x),0))
-    # a click sends a ring through the wall
-    for T in(b(74),b(75)):
-        if t>T: d=np.hypot(_tx+13,_ty-20); q=(t-T)*62; h=h+.75*np.exp(-((d-q)/2.6)**2)*np.exp(-(t-T)*1.7)
-    br=.05*np.sin(_tx*.21+t*2.6)*np.sin(_ty*.27-t*2.1); z=.95*h+br+.30*edge
-    on=cl(h)[:,None]; col=CLAY*(.86+.22*_tn[:,None])*(1-on)+IVORY*1.02*on
-    I.add('chip',trs(np.c_[_tx*s,_ty*s,z],[s*.955,s*.955,1.2],ry(spin*.55)),col,0,.46)
-    u=(t-_t7)/(b(76)-_t7)
-    eye=path(t,[(_t7-.02,(-7.5,-3.2,9.0)),(b(67),(-3.2,-1.6,13.6),'c'),(b(70),(3.4,.8,14.2),'c'),(b(73),(5.4,1.6,13.0),'c'),(b(76)+.05,(1.6,-1.8,10.6),'c')]); at=path(t,[(_t7-.02,(-1.8,-.4,0)),(b(67),(0,0,0),'c'),(b(70),(.3,0,0),'c'),(b(73),(.2,.1,0),'c'),(b(76)+.05,(-.7,.0,0),'c')])
-    return dict(inst=I,eye=eye,at=at,fov=40,ap=.05,focus=np.linalg.norm(eye-at)-.6,sr=11,sc=(0,0,0),roll=path(t,[(_t7,(-.05,)),(b(70),(.02,),ss),(b(76),(0,))])[0],boxes=[((-13,8,7.5),(0,1.6,0),(1.3,0,1.6),(19,17.4,15),.25),((10,-6,9),(2,0,-2),(0,2,0),(1.5,1.15,.9),.4)],
-        skyT=(.32,.24,.18),skyH=(.26,.17,.115),skyB=(.16,.08,.05),fog=(.25,.08,.045),amb=.62,shadow=1.,refl=0,post=dict(bloom=.04,streak=0.,grain=.03,vig=.38,th=2.,expo=1.05,shake=shk(t,.003,.1,np.array([x[0] for x in seq]))))
+        h=h*(1-e)+tgt*e; w=np.where((x>0)&(x<1),np.sin(np.pi*x),0); spin+=w*.9; edge=np.maximum(edge,w)
+    for T,cx,cy in rings:            # a click sends a ring through the wall
+        if t>T: d=np.hypot(_tx-cx,_ty-cy); q=(t-T)*62; h=h+.75*np.exp(-((d-q)/2.6)**2)*np.exp(-(t-T)*1.7)
+    br=.05*np.sin(_tx*.21+t*2.6)*np.sin(_ty*.27-t*2.1); em=np.zeros(TW*TH)
+    if glow: em=_scr.ravel()*ss(lin(t,glow,glow+.10))*(1.5+2.2*np.exp(-max(t-glow,0)*5)); h=np.maximum(h,_scr.ravel()*ss(lin(t,glow,glow+.10))*.8)
+    z=.95*h+br+.30*edge; on=cl(h)[:,None]; col=ground*(.86+.22*_tn[:,None])*(1-on)+face*on; g_=cl(em)[:,None]; col=col*(1-g_)+HOT*g_
+    I.add('chip',trs(np.c_[_tx*s,_ty*s,z],[s*.955,s*.955,1.2],ry(spin*.55)),col,0,.46,em)
+    u=(t-T0)/(T1-T0); K=lambda x:T0+(T1-T0)*x
+    eye=path(t,[(T0-.02,(-7.5,-3.2,9.0)),(K(.25),(-3.2,-1.6,13.6),'c'),(K(.5),(2.6,.6,14.2),'c'),(K(1.)+.05,(3.8,1.2,12.6),'c')]); at=path(t,[(T0-.02,(-1.8,-.4,0)),(K(.25),(0,0,0),'c'),(K(1.)+.05,(.2,0,0),'c')])
+    W_=world or ((.32,.24,.18),(.26,.17,.115),(.16,.08,.05),(.25,.08,.045))
+    return dict(inst=I,eye=eye,at=at,fov=40,ap=.05,focus=np.linalg.norm(eye-at)-.6,sr=11,sc=(0,0,0),roll=path(t,[(T0,(-.05,)),(K(.5),(.02,),ss),(T1,(0,))])[0],boxes=[((-13,8,7.5),(0,1.6,0),(1.3,0,1.6),np.array([19,17.4,15])*light,.25),((10,-6,9),(2,0,-2),(0,2,0),(1.5,1.15,.9),.4)],
+        skyT=W_[0],skyH=W_[1],skyB=W_[2],fog=W_[3],amb=.62,shadow=1.,refl=0,post=dict(bloom=.04 if not glow else .10,streak=0. if not glow else .04,grain=.03,vig=.38,th=2. if not glow else 1.,expo=1.05,shake=shk(t,.003,.1,np.array([x[0] for x in seq]))))
+def tiles(t): return wall(t,[(b(64),'3.5',(-20,0)),(b(67.5),'arrow',(0,-28))],[(b(69.5),-13,20),(b(70.5),-13,20)],b(64),b(72),CLAY,IVORY*1.02)
+def feat(t):
+    """Opus 5.6 builds a working virtual computer in ten minutes"""
+    return wall(t,[(44.21,'10 min',(-30,0)),(45.30,'pc',(0,-25))],[(46.03,-4,2)],44.21,47.12,np.array([.050,.046,.042]),IVORY*.95,glow=46.03,world=((.06,.05,.045),(.05,.038,.03),(.03,.02,.015),(.02,.014,.010)),light=1.15)
 # ───────────────────────────────────────── 08 · THOUGHT ─ Claude 3.7 Sonnet, hybrid reasoning
 _t8=b(76)
 def _tree():
@@ -118,7 +129,7 @@ def dial(t):
         k=eo(lin(t,_tb+.15,_tb+.8),5); Rc=ry(np.arctan2(eyeh(t)[0],eyeh(t)[2])); text(I,'serifb','4.5',(0,hy+.30-4*(1-k),0),3.0,IVORY*1.05,ext=.16,bev=.012,rot=Rc,rough=.35)
     eye=eyeh(t); at=path(t,[(_t9,(0,0,.3)),(b(90),(0,0,.35),ss),(_tb,(0,.0,.35),ss),(b(98.3),(0,5.0,0),ss),(b(102)+.05,(0,6.3,0),ss)])
     up=(0,1,0)
-    return dict(inst=I,eye=eye,at=at,fov=42,shift=(-.27,0),ap=.05,sr=8.5,sc=(0,1.5,0),refl=0,amb=.60,boxes=[((-8,11,5),(1.6,0,1.2),(0,1.4,-1.2),(13,12.6,12.2),.2),((9,6,-5),(0,0,3),(0,2.6,0),(2.6,1.9,1.7),.4),(eye*1.1+np.array([0,5,0]),np.cross(norm(eye),[0,1,0])*4,(0,3,0),np.array([9,8.4,7.6])*lift,.4,(0,7,0))],
+    return dict(inst=I,eye=eye,at=at,fov=42,ap=.05,sr=8.5,sc=(0,1.5,0),refl=0,amb=.60,boxes=[((-8,11,5),(1.6,0,1.2),(0,1.4,-1.2),(13,12.6,12.2),.2),((9,6,-5),(0,0,3),(0,2.6,0),(2.6,1.9,1.7),.4),(eye*1.1+np.array([0,5,0]),np.cross(norm(eye),[0,1,0])*4,(0,3,0),np.array([9,8.4,7.6])*lift,.4,(0,7,0))],
         skyT=mix([.50,.54,.58],[.20,.13,.135],lift),skyH=mix([.42,.45,.48],[.15,.09,.095],lift),skyB=(.12,.12,.12),fog=mix([.36,.39,.42],[.11,.060,.062],lift),fogD=.018,post=dict(bloom=.07,streak=.02,grain=.03,vig=.42,expo=1.05,rays=0))
 def eyeh(t):
     a=.55-1.0*(t-_t9)/(b(96)-_t9)-1.9*sss(lin(t,_tb,b(102.5))); r=path(t,[(_t9-.02,(4.2,)),(b(89.5),(5.6,),ss),(_tb,(6.0,),ss),(b(98.3),(17.5,),ss),(b(102)+.05,(19.0,),ss)])[0]; h=path(t,[(_t9-.02,(6.0,)),(b(89.5),(11.6,),ss),(_tb,(12.2,),ss),(b(98.5),(5.2,),ss),(b(102)+.05,(8.8,),ss)])[0]; return np.array([r*np.sin(a),h,r*np.cos(a)])

@@ -6,7 +6,7 @@ that could not be opened from the build machine, so it was confirmed through ind
 | On screen | Claim | Type | Confirmed by |
 |---|---|---|---|
 | Mar 14, 2023 | Claude released | date | primary: anthropic.com/news/introducing-claude |
-| 9,000 → 100,000 | context window, May 11, 2023 | capability | primary: anthropic.com/news/100k-context-windows |
+| 9,000 → 100,000, "a whole novel" | context window, May 11, 2023; Anthropic's example was The Great Gatsby | capability | primary: anthropic.com/news/100k-context-windows |
 | 56.0 → 71.2 % | Codex HumanEval, Claude 2 (Jul 11, 2023) | benchmark | primary: anthropic.com/news/claude-2 |
 | 200,000, over 500 pages | Claude 2.1 (Nov 21, 2023) | capability | primary: anthropic.com/news/claude-2-1 |
 | Haiku, Sonnet, Opus; vision | Claude 3 (Mar 4, 2024) | capability | primary: anthropic.com/news/claude-3-family |
@@ -23,15 +23,33 @@ that could not be opened from the build machine, so it was confirmed through ind
 | 80.9 % | Opus 4.5 | benchmark | secondary |
 | 87.6 % | Opus 4.7 | benchmark | secondary |
 | 95.0 % | Fable 5 | benchmark | secondary |
-| $1.00 → $0.10 | input price per million tokens, Haiku 4.5 → 5.5, prompts up to 100K | price | primary: anthropic.com/news/claude-haiku-5-5 |
-| 47.3 → 57.6 | FrontierCode 2.0 Main, Opus 5.5 → 5.6 (xhigh effort) | benchmark | primary: anthropic.com/news/claude-opus-5-6 |
-| 27.0 → 63.0 | AutomationBench 1.5 | benchmark | primary: same table |
-| 39.4 → 82.2 | RoboDojo Sim (Anthropic's own runs) | benchmark | primary: same table |
+| Beats Opus 5.5 on all 11 tests; same price | Opus 5.6 is higher on every one of the 11 rows of the launch table | benchmark, price | primary: anthropic.com/news/claude-opus-5-6 (Dec 21, 2026) |
+| Working computer in 10 minutes, 3 of 5 tries | "managed to build a working (if slow) virtual computer in three out of five attempts" | Anthropic's own test | primary: same page |
+| 58.7 → 79.3 | Terminal-Bench-Science 0.1, Opus 5.5 → 5.6 | benchmark | primary: same table |
+| 39.4 → 82.2 | RoboDojo Sim, Anthropic's own runs | benchmark | primary: same table |
 | 65.3 → 91.4 | BenchCAD 2.1, with tools | benchmark | primary: same table |
-| 58.7 → 79.3 | Terminal-Bench-Science 0.1 | benchmark | primary: same table |
-| Dec 21, 2026 | Claude Opus 5.6, newest Opus at time of making | date | primary: same page |
+| 3 months | Opus 5.5 (Sep 22, 2026) → Opus 5.6 (Dec 21, 2026) | dates | primary: both launch pages |
+| $4 vs $8 | input price per million tokens, Opus 5.6 vs GPT-6.3 Astra (output $20 vs $40) | price | Opus: Anthropic; Astra: several price trackers quoting OpenAI, whose own page could not be opened from the build machine. Astra costs more above 272K input tokens |
+
+## Opus 5.6 vs GPT-6.3 Astra (all primary: Anthropic's launch table)
+
+| On screen | Test | Opus 5.6 | GPT-6.3 Astra |
+|---|---|---|---|
+| Coding | FrontierCode 2.0 Main (Opus at xhigh effort) | 57.6% | 44.1% |
+| Terminal work | Terminal-Bench 4.1 | 73.0% | 67.3% |
+| Science research | Terminal-Bench-Science 0.1 | 79.3% | 78.9% |
+| Legal work | Harvey LAB 2.0 (Elo) | 2219 | 1996 |
+| Overall intelligence | Artificial Analysis Intelligence Index v5.1 | 65 | 61 |
+| Business workflows | AutomationBench 1.5 | 63.0% | 45.0% |
+| Healthcare | HealthBench Professional | 76.7% | 72.0% |
+| Robotics | RoboDojo Sim (Anthropic's own runs) | 82.2% | 75.5% |
+
+"8 out of 8" means these eight rows, the ones in Anthropic's table with a score for both models. It is not a claim about every
+benchmark: outside reports have Astra ahead on some others (ARC-AGI-3 at maximum effort, for example), and a narrower coding gap in
+Artificial Analysis's own FrontierCode run. Gemini 4 Neon, not shown, leads AutomationBench with 71.0%.
 
 Notes
-- The dial, staircase, token field, road and hundred-slab scenes are drawn to scale from these numbers (true zero baselines, true tile counts, true dates).
+- The dial, staircase, towers, price stacks and hundred-slab scenes are drawn to scale from these numbers (true zero baselines, true tile counts, true dates).
 - SWE-bench Verified scores were published over two years with differing scaffolds and settings, so read them as reported results, not one controlled run.
-- The drum and the road show the major releases; restricted Mythos models, Claude Instant and the 3.5 Sonnet upgrade are not separate stones.
+- The Harvey LAB towers are drawn from an Elo of zero, which is a drawing choice: Elo has no natural zero.
+- The drum shows general releases from April to November 2026; restricted Mythos models are left out.
