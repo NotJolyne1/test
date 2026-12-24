@@ -20,14 +20,14 @@ LAB=[
  (41.35,44.1,L,'bl','A context window of one million tokens','CLAUDE OPUS 4.6, IN BETA  /  FEBRUARY 5, 2026'),
  (44.45,49.92,D,'tl','SWE-bench Verified','% OF ISSUES RESOLVED  /  REPORTED BY ANTHROPIC'),
  (54.95,55.76,L,'bl','Ten releases in seven months','APRIL → NOVEMBER 2026'),
- (56.0,58.14,L,'tl','Haiku input price, per million tokens','HAIKU 4.5 → HAIKU 5.5  /  PROMPTS UP TO 100K TOKENS'),
- (58.6,62.6,D,'tl','Major releases, spaced by true date','MARCH 14, 2023 → DECEMBER 21, 2026'),
+ (56.0,58.14,D,'tl','Haiku input price, per million tokens','HAIKU 4.5 → HAIKU 5.5  /  PROMPTS UP TO 100K TOKENS'),
+ (58.6,60.75,D,'tl','Major releases, spaced by true date','MARCH 14, 2023 → DECEMBER 21, 2026'),
  (66.42,66.90,L,'tl','','DECEMBER 21, 2026'),
  (67.0,67.72,L,'bl','Agentic coding','FRONTIERCODE 2.0 MAIN  /  OPUS 5.5 47.3 → OPUS 5.6 57.6'),
- (67.80,68.54,L,'bl','Business workflows','AUTOMATIONBENCH 1.5  /  OPUS 5.5 27.0 → OPUS 5.6 63.0'),
+ (67.80,68.54,D,'bl','Business workflows','AUTOMATIONBENCH 1.5  /  OPUS 5.5 27.0 → OPUS 5.6 63.0'),
  (68.62,69.26,D,'bl','Robotics','ROBODOJO SIM  /  OPUS 5.5 39.4 → OPUS 5.6 82.2'),
  (69.34,70.36,L,'bl','Visual reasoning','BENCHCAD 2.1, WITH TOOLS  /  OPUS 5.5 65.3 → OPUS 5.6 91.4'),
- (70.44,71.44,L,'tl','Scientific research','TERMINAL-BENCH-SCIENCE 0.1  /  OPUS 5.5 58.7 → OPUS 5.6 79.3'),
+ (70.44,71.44,L,'bl','Scientific research','TERMINAL-BENCH-SCIENCE 0.1  /  OPUS 5.5 58.7 → OPUS 5.6 79.3'),
 ]
 _f={}
 def F(n,s):
