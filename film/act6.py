@@ -60,8 +60,8 @@ def quote(t,Q):
         last=a; d=np.hypot((_wx-a[3])/1.5,_wy-a[4]); r=u*17; w=np.exp(-((d-r)/1.3)**2)*np.exp(-u*3.0)*(.6+.4*a[5]/2); z-=w*1.5; g+=w
     for k in KICKS[(KICKS>L[-1][1]+.2)&(KICKS<=t)]: u=t-k; d=np.hypot(_wx,_wy); w=np.exp(-((d-u*20)/1.6)**2)*np.exp(-u*3); z-=w*1.1; g+=w*.7
     base=np.array([.050,.043,.038])*(.55+.8*_wr[:,None]) if dk else np.array([.47,.115,.055])*(.86+.18*_wr[:,None]); hot=np.minimum(g,1)[:,None]; bc=base*(1-hot*.7)+HOT*hot*.7
-    I.add('chip',trs(np.c_[_wx,_wy,z-(2.0 if dk else 3.0)+(.25 if dk else .12)*_wr+.10*np.sin(_wx*.6+t*2.2)*np.cos(_wy*.7-t*1.8)],[.47,.47,1.2]),bc,0,.42 if dk else .6,(1.5 if dk else .55)*np.minimum(g,1.2))
-    I.add('cube',trs([0,0,-3.1 if dk else -4.1],[60,40,.5]),base.min(0)*.6,0,.8)      # backing, so no light leaks between the blocks
+    I.add('chip',trs(np.c_[_wx,_wy,z-(2.0 if dk else 3.0)+(.25 if dk else .12)*_wr+.10*np.sin(_wx*.6+t*2.2)*np.cos(_wy*.7-t*1.8)],[.47,.47,1.2]),bc,0,.42 if dk else .6,(.85 if dk else .45)*np.minimum(g,1.2))
+    I.add('cube',trs([0,0,-7.5],[70,46,.5]),base.min(0)*.6,0,.8)      # backing, so no light leaks between the blocks
     for w,T,ac,x,y,s,wd in L:
         if t<T-.13: continue
         k=float(ei(lin(t,T-.13,T),2.0)); e=max(t-T,0)*(t>=T); sq=1+.14*np.exp(-e*13)*np.cos(e*34)*(t>=T); zz=9.5*(1-k); tilt=(1-k)*(.5 if x<0 else -.5)
@@ -113,5 +113,5 @@ def breath(t):
         if u>=0: d=np.hypot((_wx-x)/1.4,_wy-y); w=np.exp(-((d-u*19)/1.2)**2)*np.exp(-u*2.6); g+=w; z-=1.4*w
     pull=ei(lin(t,64.0,64.58),4); d0=np.hypot(_wx,_wy); base=np.array([.040,.034,.030])*(.55+.8*_wr[:,None]); h=np.minimum(g,1)[:,None]
     I.add('chip',trs(np.c_[_wx,_wy,z-2.+.25*_wr+pull*2.4*np.exp(-d0/5.)+.10*np.sin(_wx*.6+t*2.2)*np.cos(_wy*.7-t*1.8)],[.47,.47,1.2]),base*(1-h*.7)+HOT*h*.7,0,.42,1.3*np.minimum(g,1.2)+pull*.5*np.exp(-d0/3.5))
-    I.add('cube',trs([0,0,-3.6],[60,40,.5]),base.min(0)*.6,0,.8)
+    I.add('cube',trs([0,0,-7.5],[70,46,.5]),base.min(0)*.6,0,.8)
     f=np.array([.008,.007,.0062]); return dict(inst=I,eye=(.5*np.sin(t*2),.3,13.4-1.8*pull),at=(0,0,0),fov=46,ap=.03,sr=11,sc=(0,0,0),refl=0,amb=.45,boxes=[((-9,9,10),(2.4,0,1.2),(0,1.6,-1.4),(9,8,6.8),.22),((10,-4,9),(0,0,2.6),(0,2.6,0),(4,2.4,1.5),.4)],skyT=f*1.4,skyH=f*1.3,skyB=f*.6,fog=f,fogD=0,post=dict(bloom=.10,streak=.05,grain=.03,vig=.5))
