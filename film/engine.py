@@ -109,7 +109,7 @@ float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return 
 vec3 tm(vec3 x){ // filmic curve, per-channel with luminance preservation mix
  vec3 c=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14); float l=dot(x,vec3(.2126,.7152,.0722)); float m=(l*(2.51*l+.03))/(l*(2.43*l+.59)+.14); vec3 k=x*(m/max(l,1e-5)); return clamp(mix(c,min(k,1.),.45),0.,1.);}
 void main(){vec2 u=uv+shake; vec2 d=u-.5; vec3 c; c.r=texture(a,u-d*ca).r; c.g=texture(a,u).g; c.b=texture(a,u+d*ca).b;
- vec3 g=texture(b,u).rgb; c+=g*bloom*vec3(1.05,.98,.92); c+=texture(st,u).rgb*streak*vec3(1.1,.85,.7);
+ vec3 g=texture(b,u).rgb; c+=g*bloom*vec3(1.05,.98,.92); c+=texture(st,u).rgb*streak*.45*vec3(1.1,.85,.7);
  if(rays>0.){vec3 r=vec3(0);vec2 q=u;vec2 s=(rc-u)/40.;float w=1.;float j=hash(gl_FragCoord.xy+seed);q+=s*j;for(int i=0;i<40;i++){r+=texture(b,q).rgb*w;q+=s;w*=.955;}c+=r/40.*rays;}
  c*=expo*tint; float v=dot(d*vec2(1.1,1.),d*vec2(1.1,1.)); c*=1.-vig*smoothstep(.08,.62,v)*1.; 
  c=tm(c); float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,sat); c=pow(c,vec3(1./2.2));
@@ -248,10 +248,10 @@ class Engine:
         c=s.c; c.disable(moderngl.DEPTH_TEST); src=s.at; g=S.get('post',{})
         for i,m in enumerate(s.mips):
             t,f=m[0]; f.use(); src.use(0); s.set(s.down,a=0,px=(1/src.width,1/src.height),th=g.get('th',.9) if i==0 else 0.); s.fsq[s.down].render(); src=t
-        s.sf.use(); s.mips[1][0][0].use(0); s.set(s.stk,a=0,l=.22); s.fsq[s.stk].render()
         n=len(s.mips); src=s.mips[-1][0][0]
         for i in range(n-2,-1,-1):
             t,f=s.mips[i][1]; f.use(); s.mips[i][0][0].use(0); src.use(1); s.set(s.up,a=0,b=1,px=(1/src.width,1/src.height),k=.92); s.fsq[s.up].render(); src=t
+        s.sf.use(); s.mips[2][1][0].use(0); s.set(s.stk,a=0,l=.22); s.fsq[s.stk].render()
         if overlay is None: overlay=np.zeros((s.h,s.w,4),'u1')
         s.ov.write(overlay.tobytes()); s.of.use(); s.at.use(0); src.use(1); s.st.use(3); s.ov.use(4)
         d=dict(bloom=.10,streak=.05,ca=.0012,vig=.45,grain=.035,expo=1.,fade=1.,flash=0.,sat=1.05,tint=(1,1,1),flashC=(1,.97,.92),shake=(0,0),rays=0.,rc=(.5,.5)); d.update({k:v for k,v in g.items() if k!='th'})
